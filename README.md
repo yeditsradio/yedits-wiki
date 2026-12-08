@@ -15,7 +15,7 @@ UI changes follow [DESIGN.md](DESIGN.md): the visual rules, the AI-look patterns
 
 All text is placeholder. The one example article, `content/yedits.md` (the **Yedits** page), uses every widget and block so you can see and copy each one. The other files in `content/` are the wiki's own pages (About, Manual of Style, Help:Editing) and one community template. The earlier example pages are parked in `_old-examples/` (not built); delete that folder once you don't need it.
 
-Sound widgets (`{{audio}}` and a yebox `song=`) take one file or several (`a.mp3, b.mp3`); with several, one is picked at random on each page load. All sounds loop.
+`{{audio}}` plays one song. A yebox `song=` can list several (`a.mp3, b.mp3`); one is picked at random on each page load, as the page's theme song. All sounds loop.
 
 ## Layout
 

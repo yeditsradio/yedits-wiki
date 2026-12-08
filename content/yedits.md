@@ -107,9 +107,8 @@ exactly where you put it
 - {{audio|audio/placeholder-1.mp3|Placeholder track one (demo loop)}}
 - {{audio|audio/placeholder-2.mp3|Placeholder track two (demo loop)}}
 - {{audio|audio/placeholder-4.mp3|Placeholder track three (demo loop)}}
-- {{audio|audio/placeholder-1.mp3, audio/placeholder-2.mp3, audio/placeholder-3.mp3|Shuffled square: one of three songs, picked when the page loads}}
 
-Every sound loops. Give a sound widget several songs (separated by commas) and it picks one at random each time the page loads; it keeps that song until the page is refreshed. Every play button shares one small player at the bottom of the screen.
+Every sound loops, and every play button shares one small player at the bottom of the screen. To give a page a theme song picked at random, list several songs in a banner's `song=` (see [[#Notices and banners|Notices and banners]]); it keeps its pick until the page is refreshed.
 
 ### Gallery
 

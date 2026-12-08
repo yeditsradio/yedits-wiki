@@ -89,7 +89,7 @@ export const WIDGETS = [
   { id: 'yebox', group: 'Banners', label: 'Yebox (preset)', desc: 'Image banner from a preset in content/_yeboxes.json.', fields: [F('1', 'Preset', 'goated', 'select', 'yeboxes')] },
   { id: 'yebox-custom', name: 'yebox', group: 'Banners', label: 'Yebox (custom)', desc: 'Your own image banner, with a play button if a song is set.', fields: [F('title', 'Title', 'Placeholder banner title'), F('sub', 'Subtitle', 'Placeholder subtitle'), F('from', 'Colour from', '#8c3b2a', 'color'), F('to', 'Colour to', '#3a1a12', 'color'), F('song', 'Song(s), optional: one plays at random', '', 'audio')] },
   { id: 'userbox', group: 'Banners', desc: 'Userbox for user pages.', fields: [F('1', 'Code', 'YE'), F('2', 'Text', 'This user is a placeholder.'), F('3', 'Colour', '#8c3b2a', 'color')] },
-  { id: 'audio', group: 'Music & media', desc: 'Music square: a small looping play button. Give several songs and one is picked at random on each page load.', fields: [F('1', 'Song(s)', 'audio/placeholder-1.mp3, audio/placeholder-2.mp3', 'audio'), F('2', 'Label', 'Placeholder track')] },
+  { id: 'audio', group: 'Music & media', desc: 'Music square: a small looping play button for one song.', fields: [F('1', 'Song', 'audio/placeholder-1.mp3', 'audio'), F('2', 'Label', 'Placeholder track')] },
   { id: 'gallery', group: 'Music & media', block: true, desc: 'Image grid with a full-screen viewer.', fields: [F('items', 'One image per line: file | caption', 'images/placeholder/1.svg | Placeholder caption\nimages/placeholder/2.svg | Placeholder caption', 'images')], snip: (v) => `:::gallery\n${lines(v.items).join('\n')}\n:::` },
   { id: 'youtube', group: 'Music & media', desc: 'YouTube video (privacy-enhanced embed).', fields: [F('1', 'Video URL or ID', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')] },
   { id: 'tiktok', group: 'Music & media', desc: 'TikTok video embed.', fields: [F('1', 'Video URL or ID', 'https://www.tiktok.com/@account/video/7300000000000000000')] },
@@ -159,11 +159,13 @@ export function createWiki(ctx) {
   const addCat = (page, c) => { if (!page.categories.includes(c)) page.categories.push(c); };
 
   // "music square": inline play button; app.js plays it through the one shared player dock.
-  // Several songs ("a.mp3, b.mp3" or a [list]): app.js picks one at random on each page load.
+  // A banner's song= may list several ("a.mp3, b.mp3"): app.js picks one at random on each page load.
+  // A music square takes one song.
   const songs = (f) => (Array.isArray(f) ? f : String(f || '').split(',')).map((x) => x.trim()).filter(Boolean);
-  function sq(file, label = '', cover = '', page = {}) {
+  function sq(file, label = '', cover = '', page = {}, shuffle = false) {
     const list = songs(file);
     if (!list.length) throw new Error(`${page.file || page.title || ''}: a sound widget needs at least one audio file`);
+    if (list.length > 1 && !shuffle) throw new Error(`${page.file || page.title || ''}: a music square takes one song; to shuffle several, give a banner song=`);
     for (const f of list) if (!/^https?:/.test(f) && !ctx.fileExists(f)) throw new Error(`${page.file || page.title || ''}: audio not found: static/${f}`);
     const urls = list.map(src);
     return `<button class="sq" data-src="${esc(urls[0])}"${urls.length > 1 ? ` data-srcs="${esc(JSON.stringify(urls))}"` : ''} data-label="${esc(label)}" data-cover="${esc(cover)}" aria-label="Play ${esc(label || 'audio')}"><span class="sq-ico"></span></button>`;
@@ -177,7 +179,7 @@ export function createWiki(ctx) {
   }
 
   function yebox(o, page) {
-    const btn = o.song ? sq(o.song, o.song_title || strip(o.title), o.from, page) : '';
+    const btn = o.song ? sq(o.song, o.song_title || strip(o.title), o.from, page, true) : '';
     if (o.category) addCat(page, o.category);
     return `\n\n<div class="yebox" style="--a:${esc(col(o.from, '#333'))};--b:${esc(col(o.to, '#111'))}">${o.image ? `<div class="yb-img"><img src="${esc(src(o.image))}" alt=""></div>` : ''}<div class="yb-text"><b>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div>${btn}</div>\n\n`;
   }
