@@ -87,8 +87,8 @@ export const WIDGETS = [
   { id: 'main', group: 'Notices', desc: '"Main article:" hatnote.', fields: [F('1', 'Page', 'Yedits', 'page')] },
   { id: 'about', group: 'Notices', desc: '"This article is about…" hatnote.', fields: [F('1', 'This page is about', 'the placeholder topic'), F('2', 'For', 'something else'), F('3', 'see page', 'Help:Editing', 'page')] },
   { id: 'yebox', group: 'Banners', label: 'Yebox (preset)', desc: 'Image banner from a preset in content/_yeboxes.json.', fields: [F('1', 'Preset', 'goated', 'select', 'yeboxes')] },
-  { id: 'yebox-custom', name: 'yebox', group: 'Banners', label: 'Yebox (custom)', desc: 'Your own image banner, with a play button if a song is set.', fields: [F('title', 'Title', 'Placeholder banner title'), F('sub', 'Subtitle', 'Placeholder subtitle'), F('emoji', 'Emoji', '🔥'), F('from', 'Colour from', '#a8479b', 'color'), F('to', 'Colour to', '#2a1030', 'color'), F('song', 'Song(s), optional: one plays at random', '', 'audio')] },
-  { id: 'userbox', group: 'Banners', desc: 'Userbox for user pages.', fields: [F('1', 'Code', 'YE'), F('2', 'Text', 'This user is a placeholder.'), F('3', 'Colour', '#a8479b', 'color')] },
+  { id: 'yebox-custom', name: 'yebox', group: 'Banners', label: 'Yebox (custom)', desc: 'Your own image banner, with a play button if a song is set.', fields: [F('title', 'Title', 'Placeholder banner title'), F('sub', 'Subtitle', 'Placeholder subtitle'), F('from', 'Colour from', '#8c3b2a', 'color'), F('to', 'Colour to', '#3a1a12', 'color'), F('song', 'Song(s), optional: one plays at random', '', 'audio')] },
+  { id: 'userbox', group: 'Banners', desc: 'Userbox for user pages.', fields: [F('1', 'Code', 'YE'), F('2', 'Text', 'This user is a placeholder.'), F('3', 'Colour', '#8c3b2a', 'color')] },
   { id: 'audio', group: 'Music & media', desc: 'Music square: a small looping play button. Give several songs and one is picked at random on each page load.', fields: [F('1', 'Song(s)', 'audio/placeholder-1.mp3, audio/placeholder-2.mp3', 'audio'), F('2', 'Label', 'Placeholder track')] },
   { id: 'gallery', group: 'Music & media', block: true, desc: 'Image grid with a full-screen viewer.', fields: [F('items', 'One image per line: file | caption', 'images/placeholder/1.svg | Placeholder caption\nimages/placeholder/2.svg | Placeholder caption', 'images')], snip: (v) => `:::gallery\n${lines(v.items).join('\n')}\n:::` },
   { id: 'youtube', group: 'Music & media', desc: 'YouTube video (privacy-enhanced embed).', fields: [F('1', 'Video URL or ID', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')] },
@@ -98,7 +98,7 @@ export const WIDGETS = [
   { id: 'glow', group: 'Text effects', desc: 'Glowing text.', fields: [F('1', 'Text', 'glowing text'), F('2', 'Glow colour', '#ffd84a', 'color')] },
   { id: 'shake', group: 'Text effects', desc: 'Shaking text.', fields: [F('1', 'Text', 'shaking text')] },
   { id: 'spoiler', group: 'Text effects', desc: 'Blurred until clicked.', fields: [F('1', 'Text', 'placeholder spoiler')] },
-  { id: 'color', group: 'Text effects', desc: 'Coloured text.', fields: [F('1', 'Text', 'coloured text'), F('2', 'Colour', '#a8479b', 'color')] },
+  { id: 'color', group: 'Text effects', desc: 'Coloured text.', fields: [F('1', 'Text', 'coloured text'), F('2', 'Colour', '#8c3b2a', 'color')] },
   { id: 'tooltip', group: 'Text effects', desc: 'Hover note.', fields: [F('1', 'Text', 'hover me'), F('2', 'Tip', 'placeholder note')] },
   { id: 'greentext', group: 'Text effects', desc: '>greentext', fields: [F('1', 'Text', 'placeholder line')] },
   { id: 'says', group: 'Text effects', desc: 'Greentext line with an avatar.', fields: [F('1', 'Name', 'Anon'), F('2', 'Text', 'placeholder comment'), F('color', 'Avatar colour', '#6b6b6b', 'color')] },
@@ -151,7 +151,7 @@ export function createWiki(ctx) {
     if (/^special:/i.test(t)) return `<a href="${BASE}special/${t.slice(8).trim().replace(/([a-z])([A-Z])/g, '$1-$2').replace(/\s+/g, '-').toLowerCase()}/">${esc(label)}</a>`;
     const p = t ? find(t) : from;
     ctx.onLink?.(from, t, t ? p : from);
-    if (!p) return `<a class="wl new" href="${editUrl(t)}" title="${esc(t)} (page does not exist — click to create it)">${esc(label)}</a>`;
+    if (!p) return `<a class="wl new" href="${editUrl(t)}" title="${esc(t)} (page does not exist; click to create it)">${esc(label)}</a>`;
     return `<a class="wl" data-page="${esc(p.title)}" href="${wikiUrl(p.title, hash && anchor(hash))}">${esc(label)}</a>`;
   }
   const links = (s, from) => s.replace(LINK_RE, (_, t, l, tail) => link(t.trim(), (l || t).trim() + tail, from));
@@ -179,7 +179,7 @@ export function createWiki(ctx) {
   function yebox(o, page) {
     const btn = o.song ? sq(o.song, o.song_title || strip(o.title), o.from, page) : '';
     if (o.category) addCat(page, o.category);
-    return `\n\n<div class="yebox" style="--a:${esc(col(o.from, '#333'))};--b:${esc(col(o.to, '#111'))}"><div class="yb-img">${o.image ? `<img src="${esc(src(o.image))}" alt="">` : esc(o.emoji || '★')}</div><div class="yb-text"><b>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div>${btn}</div>\n\n`;
+    return `\n\n<div class="yebox" style="--a:${esc(col(o.from, '#333'))};--b:${esc(col(o.to, '#111'))}">${o.image ? `<div class="yb-img"><img src="${esc(src(o.image))}" alt=""></div>` : ''}<div class="yb-text"><b>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div>${btn}</div>\n\n`;
   }
 
   const cover = (p, cls = 'cover') => p.image
@@ -226,14 +226,14 @@ export function createWiki(ctx) {
       case 'userbox': return `<div class="userbox" style="--c:${esc(col(args[2], '#555'))}"><b>${esc(args[0])}</b><span>${args[1] || ''}</span></div>`;
       case 'about': return `\n<div class="hatnote">This article is about ${args[0]}. For ${args[1]}, see ${link(args[2], args[2], page)}.</div>\n`;
       case 'main': return `\n<div class="hatnote">Main article: ${link(args[0], args[0], page)}</div>\n`;
-      case 'quote': return `\n<figure class="quotebox"><blockquote>${args[0]}</blockquote>${args[1] ? `<figcaption>— ${args[1]}</figcaption>` : ''}</figure>\n`;
+      case 'quote': return `\n<figure class="quotebox"><blockquote>${args[0]}</blockquote>${args[1] ? `<figcaption>${args[1]}</figcaption>` : ''}</figure>\n`;
       case 'reflist': return '\n\n@@REFLIST@@\n\n';
       case 'createbox': return block(`<form class="createbox" action="${BASE}special/edit/"><input name="page" placeholder="Title of the new page" required aria-label="New page title"><button>Create page</button></form>`);
       case 'pagelist': {
         // ponytail: sees front-matter categories plus any added by pages rendered earlier; banner-added ones on later pages are missed
         const list = ctx.pages.filter((p) => p.categories.includes(args[0]) && p !== page).sort((a, b) => a.title.localeCompare(b.title)).slice(0, +named.limit || 50);
         if (named.style === 'cards') return block(`<div class="cards">${list.map(card).join('')}</div>`);
-        return block(`<ul class="pagelist">${list.map((p) => `<li>${link(p.title, p.title, page)}${p.description ? ` <span class="muted">— ${esc(p.description)}</span>` : ''}</li>`).join('') || '<li class="muted">No pages in this category yet.</li>'}</ul>`);
+        return block(`<ul class="pagelist">${list.map((p) => `<li>${link(p.title, p.title, page)}${p.description ? ` <span class="muted">: ${esc(p.description)}</span>` : ''}</li>`).join('') || '<li class="muted">No pages in this category yet.</li>'}</ul>`);
       }
       case 'navbox':
         if (!ctx.navboxes[args[0]]) throw new Error(`${page.file || page.title}: unknown navbox ${args[0]}`);

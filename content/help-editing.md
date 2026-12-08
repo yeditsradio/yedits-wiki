@@ -23,7 +23,7 @@ The editor has a toolbar, a live preview that renders exactly like the published
 ---
 title: Graduation era
 description: 2007 album cycle
-color: #a8479b
+color: #8c3b2a
 categories: [Eras]
 related: [808s & Heartbreak era]
 aliases: [Graduation]

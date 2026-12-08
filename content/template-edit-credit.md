@@ -8,4 +8,4 @@ updated: 2026-12-08
 authors: [Eyad]
 summary: Created template
 ---
-<span class="userbox" style="--c:#2f54d6"><b>EDIT</b><span>Edit by [[User:{{{1}}}|{{{1}}}]]{{#if:{{{date|}}}|&nbsp;· {{{date}}}}}</span></span>
+<span class="userbox" style="--c:#2d5a3d"><b>EDIT</b><span>Edit by [[User:{{{1}}}|{{{1}}}]]{{#if:{{{date|}}}|&nbsp;· {{{date}}}}}</span></span>

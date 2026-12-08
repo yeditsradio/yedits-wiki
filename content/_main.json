@@ -46,30 +46,25 @@
   ],
   "portals": [
     {
-      "kicker": "Example",
       "label": "Yedits",
       "href": "Yedits",
       "color": "#2a2a2a"
     },
     {
-      "kicker": "Portal",
       "label": "Placeholder portal",
       "href": "Placeholder portal",
       "color": "#8c3b2a"
     },
     {
-      "kicker": "Portal",
       "label": "Placeholder portal 2",
       "href": "Placeholder portal 2",
       "color": "#2d5a3d"
     },
     {
-      "kicker": "Help",
       "label": "How to edit",
       "href": "Help:Editing"
     },
     {
-      "kicker": "Site",
       "label": "About the wiki",
       "href": "Yedits Wiki:About"
     }

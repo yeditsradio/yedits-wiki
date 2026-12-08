@@ -43,7 +43,7 @@ export default route(async (req, res) => {
   if (summary) text = setLine(text, 'summary', String(summary).replace(/\n/g, ' ').slice(0, 200));
   const authors = ((front(text)[1].match(/^authors:\s*\[(.*)\]$/m) || [])[1] || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!authors.includes(name)) text = setLine(text, 'authors', `[${[...authors, name].join(', ')}]`);
-  text = text.replace(/~~~~/g, `— [[User:${name}|${name}]], ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`);
+  text = text.replace(/~~~~/g, `[[User:${name}|${name}]] (${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})`);
 
   const msg = `${cur ? 'Edit' : 'Create'} ${title}${summary ? `: ${String(summary).slice(0, 120)}` : ''}\n\nSaved on the wiki by ${name} (Discord ${u.id})`;
   const out = await putFile(path, Buffer.from(text), cur?.sha, msg, authorFor({ ...u, name }));

@@ -1,10 +1,57 @@
 {
-  "goated":    { "emoji": "🐐", "title": "This edit is <u>goated</u>.", "sub": "Certified by the community. Slander will be reverted.", "from": "#1f7a4a", "to": "#0b3a22", "category": "Goated" },
-  "grail":     { "emoji": "🏆", "title": "This is a <u>grail</u>.", "sub": "One of the most wanted unreleased songs in the community. Do not ask for files.", "from": "#b8901f", "to": "#5c4208", "category": "Grails" },
-  "leak":      { "emoji": "🔒", "title": "This page talks about unreleased music.", "sub": "Descriptions only. Download links get removed on sight.", "from": "#7a2222", "to": "#2e0c0c" },
-  "scrapped":  { "emoji": "🗑️", "title": "This project was <s>released</s> scrapped.", "sub": "Everything here comes from leaks, snippets and listening events.", "from": "#55565c", "to": "#1f2024", "category": "Scrapped projects" },
-  "radio":     { "emoji": "📻", "title": "This topic is related to Yedits Radio.", "sub": "Press play to hear it like the videos sound.", "from": "#2d4a7a", "to": "#121f38", "song": "audio/placeholder-3.mp3", "song_title": "Yedits Radio demo loop" },
-  "xyz":       { "emoji": "💿", "title": "This topic is related to yedits.xyz.", "sub": "Comps, Best Edits and the era library live there.", "from": "#2c6b55", "to": "#0f2c22" },
-  "construction": { "emoji": "🚧", "title": "Under construction.", "sub": "Someone is rewriting this page right now. Check back soon.", "from": "#c9861a", "to": "#5e3c05" },
-  "listening": { "emoji": "🏟️", "title": "This era had listening events.", "sub": "Every event played a different version. The comp has all of them.", "from": "#2a2a2a", "to": "#000000", "song": "audio/placeholder-4.mp3", "song_title": "Stadium demo loop" }
+  "goated": {
+    "title": "This edit is <u>goated</u>.",
+    "sub": "Certified by the community. Slander will be reverted.",
+    "from": "#1f7a4a",
+    "to": "#0b3a22",
+    "category": "Goated"
+  },
+  "grail": {
+    "title": "This is a <u>grail</u>.",
+    "sub": "One of the most wanted unreleased songs in the community. Do not ask for files.",
+    "from": "#b8901f",
+    "to": "#5c4208",
+    "category": "Grails"
+  },
+  "leak": {
+    "title": "This page talks about unreleased music.",
+    "sub": "Descriptions only. Download links get removed on sight.",
+    "from": "#7a2222",
+    "to": "#2e0c0c"
+  },
+  "scrapped": {
+    "title": "This project was <s>released</s> scrapped.",
+    "sub": "Everything here comes from leaks, snippets and listening events.",
+    "from": "#55565c",
+    "to": "#1f2024",
+    "category": "Scrapped projects"
+  },
+  "radio": {
+    "title": "This topic is related to Yedits Radio.",
+    "sub": "Press play to hear it like the videos sound.",
+    "from": "#2d4a7a",
+    "to": "#121f38",
+    "song": "audio/placeholder-3.mp3",
+    "song_title": "Yedits Radio demo loop"
+  },
+  "xyz": {
+    "title": "This topic is related to yedits.xyz.",
+    "sub": "Comps, Best Edits and the era library live there.",
+    "from": "#2c6b55",
+    "to": "#0f2c22"
+  },
+  "construction": {
+    "title": "Under construction.",
+    "sub": "Someone is rewriting this page right now. Check back soon.",
+    "from": "#c9861a",
+    "to": "#5e3c05"
+  },
+  "listening": {
+    "title": "This era had listening events.",
+    "sub": "Every event played a different version. The comp has all of them.",
+    "from": "#2a2a2a",
+    "to": "#000000",
+    "song": "audio/placeholder-4.mp3",
+    "song_title": "Stadium demo loop"
+  }
 }

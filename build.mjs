@@ -106,7 +106,7 @@ function tocHtml(toc, title) {
   return `<nav class="toc" aria-label="Contents"><a class="toc-title" href="#top">${esc(title)}</a><ol>${items.map((h) => `<li${h.kids.length ? ' class="has-kids"' : ''}>${h.kids.length ? '<button class="toc-exp" aria-label="Expand"></button>' : ''}<a href="#${h.id}">${h.text}</a>${h.kids.length ? `<ol>${h.kids.map((k) => `<li><a href="#${k.id}">${k.text}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol></nav>`;
 }
 
-function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', image = '', script = '' }) {
+function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', image = '', script = '', canonical = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -114,6 +114,7 @@ function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', imag
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title === SITE ? SITE : `${title} - ${SITE}`)}</title>
 <meta name="description" content="${esc(desc)}">
+<link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">${canonical && SITE_URL ? `<link rel="canonical" href="${SITE_URL}${canonical}">` : ''}
 <meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${bodyClass === 'is-article' ? 'article' : 'website'}">${image && SITE_URL ? `<meta property="og:image" content="${esc(SITE_URL + BASE + image)}">` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('yw-settings')||'{}');var d=document.documentElement;for(var k in s)d.dataset[k]=s[k];}catch(e){}})();window.YW_BASE=${JSON.stringify(BASE)};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +140,7 @@ function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', imag
 </nav>
 <main id="content">
 ${body}
-<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label. · <a href="${wikiUrl('Yedits Wiki:About')}">About</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a></footer>
+<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label. · <a href="${wikiUrl('Yedits Wiki:About')}">About</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a> · <a href="${wikiUrl('Yedits Wiki:Privacy')}">Privacy</a></footer>
 </main>
 <div id="layer"></div>
 </body>
@@ -179,7 +180,7 @@ ${more.length ? `<section class="related"><h2>Related pages</h2><div class="card
 <details class="backlinks" id="backlinks"><summary>What links here · ${back.length} page${back.length === 1 ? '' : 's'}</summary><ul>${back.map((t) => `<li>${link(t, t, p)}</li>`).join('') || '<li>No pages link here yet.</li>'}</ul></details>
 <p class="lastmod">This page was last edited on ${fmtDate(p.updated)}${p.authors.length ? ` by ${p.authors.map(esc).join(', ')}` : ''}.</p>
 </article>`;
-  return shell({ title: p.title, desc: p.description || p.excerpt, rail: `<button class="rail-switch" data-act="rail-switch">${svg('menu')}<span>Site menu</span></button>${tocHtml(p.toc, p.title)}${siteNav.replace('class="site-nav"', 'class="site-nav alt" hidden')}`, body, bodyClass: 'is-article', effect: p.effect, image: p.image && !/^https?:/.test(p.image) ? p.image : '' });
+  return shell({ title: p.title, canonical: wikiUrl(p.title), desc: p.description || p.excerpt, rail: `<button class="rail-switch" data-act="rail-switch">${svg('menu')}<span>Site menu</span></button>${tocHtml(p.toc, p.title)}${siteNav.replace('class="site-nav"', 'class="site-nav alt" hidden')}`, body, bodyClass: 'is-article', effect: p.effect, image: p.image && !/^https?:/.test(p.image) ? p.image : '' });
 }
 
 function simplePage(title, inner, desc = '') {
@@ -213,7 +214,7 @@ write('special/all-pages/index.html', simplePage('Special:AllPages', `<ul class=
 write('special/categories/index.html', simplePage('Special:Categories', `<ul class="cols">${[...cats].sort().map(([c, l]) => `<li><a href="${catUrl(c)}">${esc(c)}</a> <span class="muted">(${l.length})</span></li>`).join('')}</ul>`, 'All categories.'));
 write('special/recent-changes/index.html', simplePage('Special:RecentChanges', `<div data-history>${rcList(byUpdated)}</div>`, 'The latest edits across the wiki, newest first.'));
 write('special/history/index.html', simplePage('Special:History', `<h2 data-page-title></h2><div data-history><p class="muted">The edit history loads from the wiki's server${REPO ? `, or see it on <a href="https://github.com/${REPO}/commits/main/content">GitHub</a>` : ''}.</p></div>`, 'Every saved edit to one page, newest first.'));
-write('special/wanted-pages/index.html', simplePage('Special:WantedPages', `<p>These pages are linked from articles but don't exist yet (they show as <a class="wl new">red links</a>). Writing one is the easiest way to help.</p><ol class="wanted">${[...wanted].sort((a, b) => b[1].size - a[1].size).map(([t, from]) => `<li id="${anchor(t)}"><b>${esc(t)}</b> <span class="muted">— linked from ${[...from].map((f) => `<a href="${wikiUrl(f)}">${esc(f)}</a>`).join(', ')}</span></li>`).join('')}</ol>`, 'Red links waiting for an article.'));
+write('special/wanted-pages/index.html', simplePage('Special:WantedPages', `<p>These pages are linked from articles but don't exist yet (they show as <a class="wl new">red links</a>). Writing one is the easiest way to help.</p><ol class="wanted">${[...wanted].sort((a, b) => b[1].size - a[1].size).map(([t, from]) => `<li id="${anchor(t)}"><b>${esc(t)}</b> <span class="muted">· linked from ${[...from].map((f) => `<a href="${wikiUrl(f)}">${esc(f)}</a>`).join(', ')}</span></li>`).join('')}</ol>`, 'Red links waiting for an article.'));
 write('special/random/index.html', simplePage('Special:Random', '<p>Picking a random page…</p><script>addEventListener("DOMContentLoaded",()=>YW.random())</script>'));
 write('special/search/index.html', simplePage('Special:Search', '<form class="search-page" action=""><input name="q" type="search" placeholder="Search the Yedits Wiki" autofocus></form><div id="search-results"></div>'));
 for (const [f, used] of files) {
@@ -222,6 +223,9 @@ for (const [f, used] of files) {
 }
 write('special/files/index.html', simplePage('Special:Files', `<p class="muted">${files.size} files. To upload one, add it to <code>static/images/</code> (on GitHub: <i>Add file → Upload files</i>), then use it in a <a href="${wikiUrl('Help:Editing', 'images-and-galleries')}">gallery</a>.</p><div class="gallery">${[...files].sort().map(([f, used]) => `<figure class="g-item"><a class="g-thumb" href="${fileUrl(f)}"><img loading="lazy" src="${BASE}${esc(f)}" alt=""></a><figcaption><a href="${fileUrl(f)}">${esc(path.basename(f))}</a><br><span class="muted">${used.size} page${used.size === 1 ? '' : 's'}</span></figcaption></figure>`).join('')}</div>`, 'Every image used on the wiki.'));
 
+write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#141413"/><text x="16" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#fbfaf7">Y</text></svg>');
+write('robots.txt', `User-agent: *\nDisallow: ${BASE}special/edit/\nDisallow: ${BASE}api/\n${SITE_URL ? `Sitemap: ${SITE_URL}${BASE}sitemap.xml\n` : ''}`);
+if (SITE_URL) write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[{ u: BASE, d: '' }, ...pages.map((p) => ({ u: wikiUrl(p.title), d: p.updated || '' }))].map((x) => `<url><loc>${esc(SITE_URL + x.u)}</loc>${/^\d{4}-\d\d-\d\d$/.test(x.d) ? `<lastmod>${x.d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('404.html', simplePage('Page not found', `<p>There is currently no page with this name. <a href="${BASE}special/search/">Search the wiki</a> or see <a href="${BASE}special/wanted-pages/">wanted pages</a>.</p>`));
 
 // main page
@@ -247,18 +251,18 @@ const mainBody = `<div class="home" id="top">
 </section>
 <div class="banner banner-example home-banner"><span class="banner-icon"></span><div><b>Prototype.</b> ${esc(mainData.welcome)}</div></div>
 <div class="grid">
-  <section class="box featured span2"><h2 class="box-h">Featured article</h2>${fp ? `<div class="win" style="--c:${esc(fp.color || '#333')}"><div class="win-bar"><button class="win-close" data-act="win-close" aria-label="Close window"></button><span class="win-title">${esc(fp.title)}</span></div><div class="win-body"><div class="win-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><a class="more" href="${wikiUrl(fp.title)}">Open article →</a></div></div><div class="prose">${fp.html.replace(/<h2 id="[^"]*"><button[^>]*><\/button>/g, '<h2>').replace(/ id="[^"]*"/g, '')}</div></div></div><p class="win-closed" hidden>Window closed. <button data-act="win-open">Reopen</button></p>` : ''}</section>
+  <section class="box featured span2"><h2 class="box-h">Featured article${fp ? ' <button class="win-x" data-act="win-close" aria-expanded="true">Hide</button>' : ''}</h2>${fp ? `<div class="win"><div class="win-body"><div class="win-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><a class="more" href="${wikiUrl(fp.title)}">Open article →</a></div></div><div class="prose">${fp.html.replace(/<h2 id="[^"]*"><button[^>]*><\/button>/g, '<h2>').replace(/ id="[^"]*"/g, '')}</div></div></div>` : ''}</section>
   <section class="box"><h2 class="box-h">Did you know…</h2><ul class="dyk">${dyk.slice(0, 5).map(({ d }) => `<li>${inline(d, MAIN)}</li>`).join('')}</ul></section>
   <section class="box daily"><h2 class="box-h">The Daily Ye</h2><div id="daily" data-daily='${esc(JSON.stringify(mainData.daily.map((d) => ({ title: d.title, html: inline(d.text, MAIN), color: find(d.page)?.color || '#333', u: find(d.page) ? wikiUrl(find(d.page).title) : '' }))))}'></div></section>
   <section class="box"><h2 class="box-h">Yedits news</h2><ul class="news">${mainData.news.map((n) => `<li><time>${esc(n.date)}</time>${inline(n.text, MAIN)}</li>`).join('')}</ul></section>
   <section class="box"><h2 class="box-h">On this day…</h2><div id="otd" data-otd='${esc(JSON.stringify(otd))}'><ul class="otd">${otd.slice(0, 4).map((o) => `<li><b>${o.md}</b> ${o.text}</li>`).join('')}</ul></div></section>
-  <section class="box span3"><h2 class="box-h">Portals</h2><div class="portals">${mainData.portals.map((x) => `<a class="portal${x.color ? '' : ' ghost'}" href="${portalHref(x)}"${x.color ? ` style="--c:${esc(x.color)}"` : ''}><span class="portal-y">${esc(x.kicker)}</span><b>${esc(x.label)}</b></a>`).join('')}</div></section>
+  <section class="box span3"><h2 class="box-h">Portals</h2><div class="portals">${mainData.portals.map((x) => `<a class="portal${x.color ? '' : ' ghost'}" href="${portalHref(x)}"${x.color ? ` style="--c:${esc(x.color)}"` : ''}><b>${esc(x.label)}</b></a>`).join('')}</div></section>
   <section class="box"><h2 class="box-h">Recent changes</h2>${rcList(byUpdated.slice(0, 6))}<a class="more" href="${BASE}special/recent-changes/">All recent changes →</a></section>
   <section class="box"><h2 class="box-h">Community missions</h2>${mainData.missions.map((m, i) => `<div class="post"><div class="post-h"><b>${esc(m.by || 'Wiki staff')}</b> <span>Mission No.${String(i + 1).padStart(4, '0')}</span> <time class="countdown" data-ends="${esc(m.ends)}">ends ${esc(m.ends)}</time></div><div>${inline(m.text, MAIN)}</div></div>`).join('')}${[...wanted.keys()].slice(0, 2).map((t) => `<div class="post"><div class="post-h"><b>Wanted pages bot</b> <span>red link</span></div>Write <a class="wl new" href="${BASE}special/wanted-pages/#${anchor(t)}">${esc(t)}</a></div>`).join('')}<a class="more" href="${BASE}special/wanted-pages/">All wanted pages →</a></section>
   <section class="box"><h2 class="box-h">Contribution leaderboard <span class="muted">· example data</span></h2><table class="board sortable"><thead><tr><th data-sort="n">Rank</th><th data-sort="s">Editor</th><th data-sort="n">Pages</th></tr></thead><tbody>${leaders.map(([a, n], i) => `<tr><td>${i + 1}</td><td>${esc(a)}</td><td>${n}</td></tr>`).join('')}</tbody></table></section>
 </div>
 </div>`;
-write('index.html', shell({ title: SITE, desc: mainData.tagline, rail: siteNav, body: mainBody, bodyClass: 'is-home', effect: mainData.effect }));
+write('index.html', shell({ title: SITE, canonical: BASE, desc: mainData.tagline, rail: siteNav, body: mainBody, bodyClass: 'is-home', effect: mainData.effect }));
 
 // ---------- maintenance reports + special pages ----------
 const words = (p) => plain(p.body).split(' ').filter(Boolean).length;

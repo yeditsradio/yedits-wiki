@@ -61,6 +61,6 @@ infobox:
   for (const bad of [/<script/i, /<img[^>]*onerror/i, /<iframe/i, /<svg/i, /\son\w+=/i, /href="\s*(javascript|&#)/i, /src="\s*javascript/i, /url\(/i, /<b onclick/])
     assert(!bad.test(tags), `XSS got through: ${bad} in\n${tags}`);
   assert(out.includes('<span style="color:red">ok</span>') && p.color === '#6b6b6b', 'safe HTML and colours still work');
-  assert(read('dist/wiki/Yedits/index.html').includes('<span class="userbox" style="--c:#2f54d6">'), 'template styles survive');
+  assert(read('dist/wiki/Yedits/index.html').includes('<span class="userbox" style="--c:#2d5a3d">'), 'template styles survive');
 }
 console.log('ok: xss');

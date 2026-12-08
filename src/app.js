@@ -167,8 +167,7 @@
       s = s.some((x) => x.t === t) ? s.filter((x) => x.t !== t) : [{ t, u: location.pathname }, ...s];
       localStorage.setItem('yw-saved', JSON.stringify(s)); syncSave(); toast(s.some((x) => x.t === t) ? 'Saved to this browser' : 'Removed from saved');
     },
-    'win-close': () => { $('.win').hidden = true; $('.win-closed').hidden = false; },
-    'win-open': () => { $('.win').hidden = false; $('.win-closed').hidden = true; },
+    'win-close': (b) => { const w = $('.win'); w.hidden = !w.hidden; b.textContent = w.hidden ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', !w.hidden); },
     account: async (b) => {
       const m = await me();
       if (!m) return toast('Sign-in works once the wiki is online. Reading is open to everyone.');

@@ -36,7 +36,7 @@ onthisday: 01-01 | 20XX: Another placeholder anniversary.
 {{yebox|goated|title=This page is a <u>placeholder</u>.|sub=Every widget on the wiki appears somewhere below.}}
 {{yebox|construction}}
 {{yebox|leak|title=Placeholder banner three|sub=Three or more banners in a row fold behind an Expand button.}}
-{{yebox|title=Custom banner with a song|sub=Press play: it plays in the now-playing dock.|emoji=🎧|from=#2f54d6|to=#0d1b4d|song=audio/placeholder-3.mp3, audio/placeholder-4.mp3}}
+{{yebox|title=Custom banner with a song|sub=Press play: it plays in the now-playing dock.|from=#2d5a3d|to=#14281b|song=audio/placeholder-3.mp3, audio/placeholder-4.mp3}}
 
 **Yedits** is a placeholder lead paragraph. Replace it with one or two sentences that say what the subject is. It can link to [[Help:Editing|another page]], to [[#Text and formatting|a section on the same page]], or to a page that does not exist yet, such as [[Placeholder article]], which shows red.<ref>Placeholder footnote. Put the link or post that backs up the sentence here.</ref> Hover a blue link to see a preview of that page.
 
@@ -59,8 +59,8 @@ Banners mark a page's state, and most of them add the page to a category automat
 ::tab Disambiguation
 {{disambig}}
 ::tab Userboxes
-{{userbox|YE|This user is a placeholder.|#a8479b}}
-{{userbox|ED|This user makes placeholder edits.|#2f54d6}}
+{{userbox|YE|This user is a placeholder.|#8c3b2a}}
+{{userbox|ED|This user makes placeholder edits.|#2d5a3d}}
 :::
 
 ## Text and formatting
@@ -69,12 +69,12 @@ Placeholder text with **bold**, *italic*, ~~strikethrough~~, `inline code` and a
 
 ### Text effects
 
-{{rainbow|Rainbow text}}, {{glow|glowing text|#ffd84a}}, {{shake|shaking text}}, {{spoiler|a hidden spoiler (click it)}}, {{color|coloured text|#a8479b}} and a {{tooltip|tooltip|Placeholder hover note}}.
+{{rainbow|Rainbow text}}, {{glow|glowing text|#ffd84a}}, {{shake|shaking text}}, {{spoiler|a hidden spoiler (click it)}}, {{color|coloured text|#8c3b2a}} and a {{tooltip|tooltip|Placeholder hover note}}.
 
 {{greentext|be a placeholder line}}
 
 {{says|Anon|>placeholder comment with an avatar}}
-{{says|PlaceholderEditor|>another placeholder comment|color=#2f54d6}}
+{{says|PlaceholderEditor|>another placeholder comment|color=#2d5a3d}}
 
 ### Lists and tables
 
