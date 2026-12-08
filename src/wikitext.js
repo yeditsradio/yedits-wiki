@@ -219,7 +219,7 @@ export function createWiki(ctx) {
     if (/^special:/i.test(t)) return `<a href="${BASE}special/${t.slice(8).trim().replace(/([a-z])([A-Z])/g, '$1-$2').replace(/\s+/g, '-').toLowerCase()}/">${esc(label)}</a>`;
     const p = t ? find(t) : from;
     ctx.onLink?.(from, t, t ? p : from);
-    if (!p) return `<a class="wl new" data-new="${esc(t)}" href="${editUrl(t)}" title="${esc(t)} (page does not exist; click to create it)">${esc(label)}</a>`;
+    if (!p) return `<a class="wl new" data-new="${esc(t)}" href="${editUrl(t)}" title="${esc(t)} (page does not exist yet)">${esc(label)}</a>`;
     return `<a class="wl" data-page="${esc(p.title)}" href="${wikiUrl(p.title, hash && anchor(hash))}">${esc(label)}</a>`;
   }
   const links = (s, from) => s.replace(LINK_RE, (_, t, l, tail) => link(t.trim(), (l || t).trim() + tail, from));

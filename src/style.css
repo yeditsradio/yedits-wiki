@@ -518,3 +518,4 @@ body.is-editor main { padding-top: 18px; }
 @media (max-width: 640px) { input, textarea, select { font-size: 16px !important; } }
 .board td, .otd b, .stats td { font-variant-numeric: tabular-nums; }
 .vb-bar .ed-primary { padding: 4px 12px; }
+.ed-gate { max-width: 520px; margin: 24px 0; } .ed-gate h1 { margin: 0 0 10px; } .ed-gate .btn-discord { display: inline-block; padding: 9px 18px; }

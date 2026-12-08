@@ -23,11 +23,24 @@ const ta = $('#ed-src'), out = $('#ed-out'), err = $('.ed-err'), status = $('#ed
 let title = new URLSearchParams(location.search).get('page')?.trim() || '';
 const cur = title ? findPage(title) : null;
 if (cur) title = cur.title;
+
+// ---------- only YEDITS Discord members get the editor ----------
+// Every way in (Edit, a red link, an empty Talk tab, "Create it") lands here, so this is the one gate.
+// me === null is a static copy with no server: there the editor publishes through GitHub instead.
+if (me && !(me.signedIn && me.member)) {
+  const back = cur ? `<a href="${BASE}wiki/${slug(cur.title)}/">Back to ${esc(cur.title)}</a>` : title ? `<a href="${BASE}special/search/?q=${encodeURIComponent(title)}">Search the wiki for “${esc(title)}”</a>` : `<a href="${BASE}">Main page</a>`;
+  const what = cur ? 'Only members of the YEDITS Discord can edit pages.' : title ? `There is no page called <b>${esc(title)}</b> yet. Members of the YEDITS Discord can create it.` : 'Members of the YEDITS Discord can create pages.';
+  const act = !me.signedIn ? `<a class="btn-discord" href="${loginUrl()}">Sign in with Discord</a>`
+    : `<p>You are signed in as <b>${esc(me.name)}</b>, but that account is not in the YEDITS Discord.${me.invite ? ' Join it, then sign out and in again.' : ''}</p>${me.invite ? `<a class="btn-discord" href="${esc(me.invite)}" rel="noopener">Join the YEDITS Discord</a>` : ''}`;
+  document.title = `${cur ? cur.title : title || 'Create a page'} - Yedits Wiki`;
+  $('#editor').innerHTML = `<div class="ed-gate"><h1>${esc(cur ? cur.title : title || 'Create a page')}</h1><p>${what}</p>${act}<p class="muted">${back}</p></div>`;
+  await new Promise(() => {}); // ponytail: halts this module here (nothing else awaits it); split the file if the gate grows
+}
 // new-page layouts; comp, editor and era follow how yedits.xyz sorts things
 const KINDS = {
-  comp: { cat: 'Comps', ib: ['Era: [[Era name era|Era name]]', 'Editor: [[Editor name]]', 'Type: Vanilla, Rework, Overhaul, Remix or Pre-Leak', 'Released: Month 20XX'], body: (t) => `**${t}** is a comp of the [[Era name era|Era name]] era by [[Editor name]].\n\n## Tracklist\n\n1. Song one\n2. Song two\n\n## About\n\nWrite here.\n\n## Listen\n\n{{Listen|kanye-west/era-folder/comp-name}}\n\n{{navbox|Eras}}\n` },
-  editor: { cat: 'Editors', ib: ['Known for: Type of edits', 'Active since: 20XX', 'Main eras: [[Era name era|Era name]]', 'TikTok: [@handle](https://www.tiktok.com/@handle)'], body: (t) => `**${t}** is an editor known for …\n\n## Comps\n\n- [[Comp name]]\n\n## Best edits\n\n- Song (Era): 1st Place\n` },
-  era: { cat: 'Eras', ib: ['Album: Album name', 'Released: Unreleased or a date', 'Comps: 0'], body: (t) => `The **${t}** is …\n\n## Comps\n\n- [[Comp name]]\n\n## Best edits\n\n- Song by [[Editor name]]: 1st Place\n\n{{navbox|Eras}}\n` },
+  comp: { cat: 'Comps', ib: ['Era: Era name', 'Editor: Editor name', 'Type: Vanilla, Rework, Overhaul, Remix or Pre-Leak', 'Released: Month 20XX'], body: (t) => `**${t}** is a comp of the Era name era by Editor name.\n\n## Tracklist\n\n1. Song one\n2. Song two\n\n## About\n\nWrite here.\n\n## Listen\n\n{{Listen|kanye-west/era-folder/comp-name}}\n\n{{navbox|Eras}}\n` },
+  editor: { cat: 'Editors', ib: ['Known for: Type of edits', 'Active since: 20XX', 'Main eras: Era name', 'TikTok: [@handle](https://www.tiktok.com/@handle)'], body: (t) => `**${t}** is an editor known for …\n\n## Comps\n\n- Comp name\n\n## Best edits\n\n- Song (Era): 1st Place\n` },
+  era: { cat: 'Eras', ib: ['Album: Album name', 'Released: Unreleased or a date', 'Comps: 0'], body: (t) => `The **${t}** is …\n\n## Comps\n\n- Comp name\n\n## Best edits\n\n- Song by Editor name: 1st Place\n\n{{navbox|Eras}}\n` },
 };
 const kindOf = (t) => (/ era$/i.test(t) ? 'era' : '');
 const skeleton = (t, kind = kindOf(t)) => {

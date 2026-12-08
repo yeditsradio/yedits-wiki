@@ -6,3 +6,4 @@ screenshots/
 .vercel/
 .env*
 .DS_Store
+.vercel
