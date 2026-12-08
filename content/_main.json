@@ -61,6 +61,15 @@
       "color": "#2d5a3d"
     },
     {
+      "label": "Eras",
+      "href": "Eras",
+      "color": "#1f1f1f"
+    },
+    {
+      "label": "Glossary",
+      "href": "Help:Glossary"
+    },
+    {
       "label": "How to edit",
       "href": "Help:Editing"
     },

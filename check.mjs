@@ -49,11 +49,11 @@ infobox:
 <div style="background:url(//x.test/t)">s</div> <svg onload=alert(6)> <span title="x>" onmouseover=alert(7)>t</span>
 
 [c](javascript:alert(8)) ![d](javascript:alert(9)) [e](JaVaScRiPt&colon;alert(10))
-{{color|x|red;background:url(//x.test)}} {{Bad|<img src=x onerror=alert(11)>}}
+{{color|x|red;background:url(//x.test)}} {{Bad|<img src=x onerror=alert(11)>}} {{Href|x" onmouseover="alert(16)}} {{Href1|x' onmouseover='alert(17)}}
 <ref>[f](javascript:alert(12))</ref>`;
   const { meta, body } = parseFront(evil);
   const p = pageFrom(meta, body, 'evil.md');
-  const templates = new Map([['bad', { body: '<b onclick="alert(13)">{{{1}}}</b>' }]]);
+  const templates = new Map([['bad', { body: '<b onclick="alert(13)">{{{1}}}</b>' }], ['href', { body: '<a href="https://yedits.xyz/{{{1}}}">l</a>' }], ['href1', { body: "<a href='https://yedits.xyz/{{{1}}}'>l</a>" }]]);
   const w = createWiki({ BASE: '/', marked, pages: [p], yeboxes: {}, navboxes: {}, templates, fileExists: () => true });
   const out = w.render(p).html + w.infobox(p) + w.inline('<img src=x onerror=alert(14)> [g](javascript:alert(15))', p);
   const tags = (out.match(/<[a-z][^<>]*>/gi) || []).join('\n'); // real tags only; escaped text can say anything

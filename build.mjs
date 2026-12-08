@@ -88,7 +88,7 @@ const svg = (n) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" 
 
 // The left menu: the same short list on every page (About, Manual of Style, Privacy and Yedits links live in the footer).
 const SITE_NAV = [
-  ['Main page', BASE], ['Recent changes', `${BASE}special/recent-changes/`], ['All pages', `${BASE}special/all-pages/`], ['Categories', `${BASE}special/categories/`],
+  ['Main page', BASE], ['Recent changes', `${BASE}special/recent-changes/`], ['All pages', `${BASE}special/all-pages/`], ['Categories', `${BASE}special/categories/`], ['Eras', wikiUrl('Eras')],
   ['Random page', `${BASE}special/random/`], ['Create a page', `${BASE}special/edit/`], ['Help', wikiUrl('Help:Editing')], ['Special pages', `${BASE}special/special-pages/`],
 ];
 const siteNav = () => `<nav class="site-nav" aria-label="Site"><div class="rail-label">Menu</div>${SITE_NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>`;
@@ -130,7 +130,7 @@ function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', imag
 <nav class="rail-right" aria-label="Tools">${TOOLS}</nav>
 <main id="content">
 ${body}
-<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label.<br><a href="${wikiUrl('Yedits Wiki:About')}">About the wiki</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a> · <a href="${wikiUrl('Yedits Wiki:Privacy')}">Privacy</a> · <a href="https://yedits.xyz" rel="noopener">yedits.xyz</a> · <a href="https://www.tiktok.com/@yeditsradio" rel="noopener">Yedits on TikTok</a></footer>
+<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label.<br><a href="${wikiUrl('Yedits Wiki:About')}">About the wiki</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a> · <a href="${wikiUrl('Yedits Wiki:Privacy')}">Privacy</a> · <a href="https://yedits.xyz" rel="noopener">yedits.xyz</a> · <a href="https://docs.yedits.xyz/catalog/" rel="noopener">Comp Catalog</a> · <a href="https://www.tiktok.com/@yeditsradio" rel="noopener">Yedits on TikTok</a></footer>
 </main>
 <div id="layer"></div>
 </body>
@@ -288,7 +288,7 @@ write('special/special-pages/index.html', simplePage('Special:SpecialPages', SPE
 // editor: renders with the same src/wikitext.js in the browser
 write('special/edit/index.html', shell({ title: 'Editing', desc: 'Edit a Yedits Wiki page', rail: siteNav(), bodyClass: 'is-editor', script: 'editor.js', body: `<div class="editor" id="editor">
 <header class="ed-head"><h1><span class="ns">Editing:</span><span id="ed-title">…</span></h1><p class="art-desc" id="ed-status">Loading the editor…</p>
-<label class="ed-new" hidden>Title of the new page <input id="ed-newtitle" placeholder="e.g. Yeezus comp"></label></header>
+<label class="ed-new" hidden>Title of the new page <input id="ed-newtitle" placeholder="e.g. Yeezus comp"></label><label class="ed-new" hidden>Page type <select id="ed-kind"><option value="">Article</option><option value="comp">Comp</option><option value="editor">Editor</option><option value="era">Era</option></select></label></header>
 <div class="ed-bar" role="toolbar" aria-label="Formatting">
 <label class="ed-simple" title="Click the page itself to change it"><input type="checkbox" id="ed-simple"> Simple editing</label><span class="ed-sep"></span>
 <button data-ed="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-ed="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-ed="link" title="Link to a page (Ctrl+K)">Link</button><button data-ed="para" data-only="simple" title="Add a paragraph">+ Text</button><button data-ed="h2" title="Section heading">H2</button><button data-ed="list" title="Bulleted list">• List</button><button data-ed="image" title="Insert images">Image</button><button data-ed="ref" data-only="source" title="Footnote">Ref</button><button data-ed="chars" title="Special characters">Ω</button><button data-ed="editwidget" data-only="source" title="Put the cursor in a widget and change it with its form">Edit widget</button><button data-ed="page" title="Title, description, picture, categories and quick facts">Page details</button><button data-ed="widget" class="ed-primary" title="Insert a widget">+ Widget</button>

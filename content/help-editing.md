@@ -13,6 +13,8 @@ summary: Templates list
 ---
 Press **Edit** on any page (or **edit** next to a section heading) to open the editor. To start a page, follow a red link, or use **Create a page** in the menu.
 
+**Page types:** a new page starts with a **Page type**: Article, **Comp**, **Editor** or **Era**. Comp, Editor and Era pages come with their quick facts box and sections already laid out, following how [yedits.xyz](https://yedits.xyz) sorts things. A page whose title ends in "era" starts as an Era page. For the words comps and edits use (Rework, Overhaul, Pre-Leak and so on) see [[Help:Glossary]]; link a comp to yedits.xyz with `{{Listen|path}}`.
+
 The editor has a toolbar, a live preview that renders exactly like the published page, and **+ Widget**, which lets you fill in any widget with a form and see it before inserting. Drafts save in your browser as you type. **Show changes** lists what you changed, and the preview warns you about anything that would break the page, like a misspelt widget or missing image.
 
 **Simple editing:** tick **Simple editing** at the left of the toolbar to edit the page as it looks instead of its code. Click any paragraph, heading or list and type into it; press Enter for a new paragraph. Click a banner or widget to change it with its form. Click the title, picture or quick facts box for **Page details**. Anything else (a tab box, a paragraph with widgets in it) opens its text right where it sits. The bar under what you're editing moves it up or down or deletes it, and **Undo** steps back. The editor remembers your choice.

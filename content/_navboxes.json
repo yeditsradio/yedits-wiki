@@ -3,17 +3,112 @@
     "title": "Yedits",
     "color": "#1f1f1f",
     "groups": [
-      ["Example", ["Yedits"]],
-      ["Placeholder group", ["Placeholder article", "Placeholder platform", "Placeholder website"]],
-      ["Help", ["Help:Editing", "Yedits Wiki:Manual of Style", "Yedits Wiki:About"]]
+      [
+        "Example",
+        [
+          "Yedits"
+        ]
+      ],
+      [
+        "Placeholder group",
+        [
+          "Placeholder article",
+          "Placeholder platform",
+          "Placeholder website"
+        ]
+      ],
+      [
+        "Help",
+        [
+          "Help:Editing",
+          "Yedits Wiki:Manual of Style",
+          "Yedits Wiki:About"
+        ]
+      ]
     ]
   },
   "Placeholder": {
     "title": "Placeholder navbox",
     "color": "#7a2e8a",
     "groups": [
-      ["Group one", ["Placeholder page 1", "Placeholder page 2", "Placeholder page 3"]],
-      ["Group two", ["Placeholder page 4", "Placeholder page 5"]]
+      [
+        "Group one",
+        [
+          "Placeholder page 1",
+          "Placeholder page 2",
+          "Placeholder page 3"
+        ]
+      ],
+      [
+        "Group two",
+        [
+          "Placeholder page 4",
+          "Placeholder page 5"
+        ]
+      ]
+    ]
+  },
+  "Eras": {
+    "title": "Eras",
+    "color": "#1f1f1f",
+    "groups": [
+      [
+        "Early",
+        [
+          "Before The College Dropout era",
+          "The College Dropout era",
+          "Late Registration era",
+          "Graduation era",
+          "808's And Heartbreak era",
+          "Child Rebel Soldier era",
+          "Good Ass Job era"
+        ]
+      ],
+      [
+        "2010s",
+        [
+          "My Beautiful Dark Twisted Fantasy era",
+          "Watch The Throne era",
+          "Cruel Summer era",
+          "Thank God For Drugs era",
+          "Yeezus era",
+          "Cruel Winter (V1) era",
+          "Yeezus 2 era",
+          "So Help Me God era",
+          "SWISH era",
+          "808s and Heartbreak (Live at The Hollywood Bowl) era",
+          "The Life Of Pablo era",
+          "Cruel Winter (V2) era",
+          "TurboGrafx16 era",
+          "Wolves era",
+          "Love Everyone era",
+          "Ye era",
+          "Kids See Ghosts era",
+          "Good Ass Job (2018) era",
+          "Yandhi (V1) era",
+          "Yandhi (V2) era",
+          "Jesus Is King era",
+          "Jesus Is King II - The Dr. Dre Version era"
+        ]
+      ],
+      [
+        "2020s",
+        [
+          "God's Country era",
+          "Donda (V1) era",
+          "Donda (V2) era",
+          "Donda (V3) era",
+          "Donda 2 era",
+          "WAR era",
+          "Yebu era",
+          "Bad Bitch Playbook era",
+          "Vultures era",
+          "Vultures 1 era",
+          "Vultures 2 era",
+          "Vultures 3 era",
+          "Bully era"
+        ]
+      ]
     ]
   }
 }

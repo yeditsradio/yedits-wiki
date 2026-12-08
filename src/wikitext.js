@@ -317,7 +317,7 @@ export function createWiki(ctx) {
     }
     // community templates: Template:Name pages, with {{{1}}} / {{{name|default}}} parameters
     const ut = ctx.templates?.get(key(name));
-    if (ut) return links(clean(ut.body.trim()).replace(/\{\{\{([^{}|]+)(?:\|([^{}]*))?\}\}\}/g, (_, k, d) => { k = k.trim(); return (/^\d+$/.test(k) ? args[k - 1] : named[k]) ?? d ?? ''; }), page);
+    if (ut) return links(clean(ut.body.trim().replace(/\{\{\{([^{}|]+)(?:\|([^{}]*))?\}\}\}/g, (_, k, d) => { k = k.trim(); return (/^\d+$/.test(k) ? args[k - 1] : named[k]) ?? d ?? ''; })), page); // clean after filling in: an argument can't break out of an attribute
     throw new Error(`${page.file || page.title}: unknown template {{${name}}}`);
   }
 
@@ -391,7 +391,7 @@ export function createWiki(ctx) {
 
   function infobox(p) {
     if (!p.infobox) return '';
-    const rows = Object.entries(p.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${safeUrls(links(clean(v), p))}</td></tr>`).join('');
+    const rows = Object.entries(p.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${inline(String(v), p)}</td></tr>`).join('');
     const sum = Object.values(p.infobox).slice(0, 2).map((v) => plain(v)).join(', ');
     return `<aside class="infobox" style="--c:${esc(p.color || '#6b6b6b')}">${cover(p, 'ib-cover')}<details open><summary><b>Quick facts</b> <span class="ib-sum">${esc(p.infobox_type || '')}${p.infobox_type && sum ? ' · ' : ''}${esc(sum)}</span></summary><table>${rows}</table></details></aside>`;
   }

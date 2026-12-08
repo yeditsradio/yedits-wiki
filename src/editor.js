@@ -23,7 +23,20 @@ const ta = $('#ed-src'), out = $('#ed-out'), err = $('.ed-err'), status = $('#ed
 let title = new URLSearchParams(location.search).get('page')?.trim() || '';
 const cur = title ? findPage(title) : null;
 if (cur) title = cur.title;
-const skeleton = (t) => `---\ntitle: ${t}\ndescription: \ncategories: [${t.startsWith('Talk:') ? 'Talk pages' : ''}]\ncreated: ${today()}\nupdated: ${today()}\nauthors: []\n---\n${t.startsWith('Talk:') ? `## New topic\n\nWrite your comment here.\n` : `**${t || 'Page title'}** is …\n\n## Section\n\nWrite here.\n`}`;
+// new-page layouts; comp, editor and era follow how yedits.xyz sorts things
+const KINDS = {
+  comp: { cat: 'Comps', ib: ['Era: [[Era name era|Era name]]', 'Editor: [[Editor name]]', 'Type: Vanilla, Rework, Overhaul, Remix or Pre-Leak', 'Released: Month 20XX'], body: (t) => `**${t}** is a comp of the [[Era name era|Era name]] era by [[Editor name]].\n\n## Tracklist\n\n1. Song one\n2. Song two\n\n## About\n\nWrite here.\n\n## Listen\n\n{{Listen|kanye-west/era-folder/comp-name}}\n\n{{navbox|Eras}}\n` },
+  editor: { cat: 'Editors', ib: ['Known for: Type of edits', 'Active since: 20XX', 'Main eras: [[Era name era|Era name]]', 'TikTok: [@handle](https://www.tiktok.com/@handle)'], body: (t) => `**${t}** is an editor known for …\n\n## Comps\n\n- [[Comp name]]\n\n## Best edits\n\n- Song (Era): 1st Place\n` },
+  era: { cat: 'Eras', ib: ['Album: Album name', 'Released: Unreleased or a date', 'Comps: 0'], body: (t) => `The **${t}** is …\n\n## Comps\n\n- [[Comp name]]\n\n## Best edits\n\n- Song by [[Editor name]]: 1st Place\n\n{{navbox|Eras}}\n` },
+};
+const kindOf = (t) => (/ era$/i.test(t) ? 'era' : '');
+const skeleton = (t, kind = kindOf(t)) => {
+  const k = KINDS[kind];
+  const cat = t.startsWith('Talk:') ? 'Talk pages' : k ? k.cat : '';
+  const ib = k ? `infobox_type: ${kind[0].toUpperCase() + kind.slice(1)}\ninfobox:\n${k.ib.map((l) => `  ${l}`).join('\n')}\n` : '';
+  const body = t.startsWith('Talk:') ? `## New topic\n\nWrite your comment here.\n` : k ? k.body(t || 'Page title') : `**${t || 'Page title'}** is …\n\n## Section\n\nWrite here.\n`;
+  return `---\ntitle: ${t}\ndescription: \ncategories: [${cat}]\ncreated: ${today()}\nupdated: ${today()}\nauthors: []\n${ib}---\n${body}`;
+};
 // the server's copy is fresher than the built one (which lags each rebuild by about a minute)
 const fresh = me && cur ? await fetch(`${BASE}api/source?file=${encodeURIComponent(cur.file)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
 let original = fresh?.text ?? (cur ? await fetch(`${BASE}source/${cur.file}`).then((r) => r.text()) : skeleton(title));
@@ -33,7 +46,16 @@ const draft = JSON.parse(localStorage.getItem(draftKey()) || 'null');
 
 $('#ed-title').textContent = title || 'New page';
 document.title = `Editing ${title || 'a new page'} - Yedits Wiki`;
-if (!title) { $('.ed-new').hidden = false; $('#ed-newtitle').addEventListener('input', (e) => { const t = e.target.value; ta.value = ta.value.replace(/^title:.*$/m, `title: ${t}`).replace(/^\*\*[^*\n]*\*\* is/m, `**${t}** is`); schedule(); }); }
+if (!cur && !title.startsWith('Talk:')) { // a new page: pick its layout
+  if (!title) { $('.ed-new').hidden = false; $('#ed-newtitle').addEventListener('input', (e) => { const t = e.target.value; ta.value = ta.value.replace(/^title:.*$/m, `title: ${t}`).replace(/^\*\*[^*\n]*\*\* is/m, `**${t}** is`); schedule(); }); }
+  const kind = $('#ed-kind'); kind.closest('.ed-new').hidden = false; kind.value = kindOf(title);
+  let was = kind.value;
+  kind.addEventListener('change', () => {
+    const t = $('#ed-newtitle').value || title;
+    if (ta.value !== skeleton(t, was) && !confirm('Replace what you have written with the new layout?')) { kind.value = was; return; }
+    was = kind.value; setSrc(0, ta.value.length, skeleton(t, was));
+  });
+}
 ta.value = draft && draft.src !== original ? draft.src : original;
 status.innerHTML = draft && draft.src !== original
   ? `Restored your unsaved draft from ${new Date(draft.at).toLocaleString('en-GB')}. <button class="linkish" data-ed="discard">Discard it</button>`
