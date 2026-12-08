@@ -1,0 +1,8 @@
+node_modules/
+dist/
+_old-examples/
+screenshots/
+.claude/
+.vercel/
+.env*
+.DS_Store

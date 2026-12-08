@@ -1,0 +1,19 @@
+{
+  "Yedits": {
+    "title": "Yedits",
+    "color": "#1f1f1f",
+    "groups": [
+      ["Example", ["Yedits"]],
+      ["Placeholder group", ["Placeholder article", "Placeholder platform", "Placeholder website"]],
+      ["Help", ["Help:Editing", "Yedits Wiki:Manual of Style", "Yedits Wiki:About"]]
+    ]
+  },
+  "Placeholder": {
+    "title": "Placeholder navbox",
+    "color": "#7a2e8a",
+    "groups": [
+      ["Group one", ["Placeholder page 1", "Placeholder page 2", "Placeholder page 3"]],
+      ["Group two", ["Placeholder page 4", "Placeholder page 5"]]
+    ]
+  }
+}

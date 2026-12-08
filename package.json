@@ -1,0 +1,16 @@
+{
+  "name": "yedits-wiki",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "dev": "node build.mjs && node dev.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

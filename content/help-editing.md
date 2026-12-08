@@ -1,0 +1,138 @@
+---
+title: Help:Editing
+description: How to write and change pages
+color: #111111
+cover_text: Help
+categories: [Help, Yedits Wiki]
+related: [Yedits Wiki:Manual of Style]
+aliases: [Help, Editing]
+created: 2026-11-21
+updated: 2026-12-08
+authors: [Eyad]
+summary: Templates list
+---
+Press **Edit** on any page (or **edit** next to a section heading) to open the editor. To start a page, follow a red link, use **Create a page** in the menu, or type a title into the box on the main page.
+
+The editor has a toolbar, a live preview that renders exactly like the published page, and **+ Widget**, which lets you fill in any widget with a form and see it before inserting. Drafts save in your browser as you type. **Show changes** lists what you changed, and the preview warns you about anything that would break the page, like a misspelt widget or missing image.
+
+**Publishing:** once the wiki is on GitHub, **Publish** sends your edit there (you need a free GitHub account until the wiki has its own sign-in). Each page is a Markdown file in `content/`.
+
+## Page header
+
+```
+---
+title: Graduation era
+description: 2007 album cycle
+color: #a8479b
+categories: [Eras]
+related: [808s & Heartbreak era]
+aliases: [Graduation]
+infobox_type: Era
+infobox:
+  Album: Graduation
+  Released: 11 September 2007
+dyk: ... that ...?
+onthisday: 09-11 | 2007: *Graduation* is released.
+---
+```
+
+## Links
+
+- `[[Page]]` links to a page; `[[Page|text]]` changes the text.
+- `[[Page#Section]]` links to a section.
+- A link to a page that doesn't exist shows red and is listed on Special:WantedPages.
+
+## Widgets and templates
+
+Every widget, with its code and a live example, is on [[Special:Templates]]. The editor's **+ Widget** button fills them in for you. A few you'll use a lot:
+
+| Code | Does |
+|---|---|
+| `{{stub}}` / `{{gigastub}}` | Stub banners |
+| `{{yebox|goated}}` | Image banner from a preset in `content/_yeboxes.json` |
+| `{{audio|audio/x.mp3|Label}}` | Looping music square. List several files, `audio/a.mp3, audio/b.mp3`, and one is picked at random on each page load. Works the same for a yebox `song=` and the infobox `theme_song: [a.mp3, b.mp3]` |
+| `{{youtube|URL}}` / `{{tiktok|URL}}` | Video embeds |
+| `{{pagelist|Eras|style=cards}}` | Automatic list of a category's pages |
+| `{{createbox}}` | Box for starting a new page |
+
+**Make your own:** create a page called `Template:Name`. Its text is the template; `{{{1}}}`, `{{{2}}}` are the values people pass in, `{{{date|fallback}}}` is a named value with a default, and `{{#if:{{{date|}}}|shown if set|shown if not}}` checks one. Add `usage: {{Name|example}}` to the header and the template page shows a live example. See [[Template:Edit credit]].
+
+## Footnotes
+
+Put the source right after the claim: `Released in 2007.<ref>Link to the post or article.</ref>`. The numbered list appears under **References** at the end, or wherever you put `{{reflist}}`.
+
+## Blocks
+
+```
+:::timeline
+2007 | Graduation comes out
+2026 | The era comp drops
+:::
+
+:::faq
+Question? | Answer.
+:::
+
+:::poll Best era?
+Graduation
+Yeezus
+:::
+
+:::poem
+Line breaks
+are kept
+:::
+
+:::random
+Shown on some visits
+---
+Shown on others
+:::
+```
+
+Poll votes stay on the voter's device until the wiki has accounts.
+
+## Talk pages
+
+Every page has a **Talk** tab for discussing changes. It shows red until someone starts it. Add a `## Heading` per topic and sign with your name and the date.
+
+## Images and galleries
+
+**Uploading:** put the file in `static/images/` (on GitHub: open that folder, then *Add file → Upload files*). JPG, PNG, WebP, GIF and SVG all work. Every image gets a file page, and all of them are listed on Special:Files.
+
+**Infobox image:** add `image: images/your-file.jpg` to the page header. Without one, the page gets a coloured cover.
+
+**Gallery:** one image per line, then `|` and a caption. Captions can use links and templates. Click any image to open it full size; arrow keys move through the gallery.
+
+```
+:::gallery
+images/your-file.jpg | Caption with a [[link]]
+images/another.png | Another caption
+:::
+```
+
+A typo in a file name stops the build, so a broken image never goes live.
+
+## Tabs and quote rotators
+
+```
+:::tabs
+::tab Edits
+Anything, including lists and templates.
+::tab Comps
+More content.
+:::
+
+:::quotes
+> First quote — who said it
+> Second quote — someone else
+:::
+```
+
+Yebox presets live in `content/_yeboxes.json`; add one there and every page can use it.
+
+## Page history
+
+Each page's history is its file's commit history on GitHub. The **History** tab links there once the wiki is in a repository.
+
+{{navbox|Yedits}}
