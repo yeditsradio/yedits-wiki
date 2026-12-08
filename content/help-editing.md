@@ -15,7 +15,7 @@ Press **Edit** on any page (or **edit** next to a section heading) to open the e
 
 The editor has a toolbar, a live preview that renders exactly like the published page, and **+ Widget**, which lets you fill in any widget with a form and see it before inserting. Drafts save in your browser as you type. **Show changes** lists what you changed, and the preview warns you about anything that would break the page, like a misspelt widget or missing image.
 
-**Publishing:** once the wiki is on GitHub, **Publish** sends your edit there (you need a free GitHub account until the wiki has its own sign-in). Each page is a Markdown file in `content/`.
+**Saving:** anyone can read, and members of the Yedits Discord can edit. Press the account button (top right) and **Sign in with Discord**, then **Save** in the editor. Your edit goes live for everyone in about a minute and is credited to your Discord name. If someone saved the same page while you were editing, the editor shows both versions so you don't wipe their work. Each page is a Markdown file in `content/`.
 
 ## Page header
 
@@ -94,11 +94,11 @@ Poll votes stay on the voter's device until the wiki has accounts.
 
 ## Talk pages
 
-Every page has a **Talk** tab for discussing changes. It shows red until someone starts it. Add a `## Heading` per topic and sign with your name and the date.
+Every page has a **Talk** tab for discussing changes. It shows red until someone starts it. Add a `## Heading` per topic and sign with `~~~~`: when you save, it turns into your name and the date.
 
 ## Images and galleries
 
-**Uploading:** put the file in `static/images/` (on GitHub: open that folder, then *Add file → Upload files*). JPG, PNG, WebP, GIF and SVG all work. Every image gets a file page, and all of them are listed on Special:Files.
+**Uploading:** in the editor, press **Image**, then **Upload images**. PNG, JPG, GIF and WebP up to 3 MB each; they land in `static/images/uploads/`. Every image gets a file page, and all of them are listed on Special:Files.
 
 **Infobox image:** add `image: images/your-file.jpg` to the page header. Without one, the page gets a coloured cover.
 
@@ -133,6 +133,6 @@ Yebox presets live in `content/_yeboxes.json`; add one there and every page can 
 
 ## Page history
 
-Each page's history is its file's commit history on GitHub. The **History** tab links there once the wiki is in a repository.
+The **History** tab lists every saved edit to the page: when, who, and the summary. **Recent changes** in the menu does the same for the whole wiki.
 
 {{navbox|Yedits}}

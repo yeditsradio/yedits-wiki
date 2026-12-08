@@ -14,7 +14,7 @@ The **Yedits Wiki** is the community encyclopedia of [[Yedits]]. Placeholder: on
 
 ## How it's built
 
-Every page is a plain text file with a short header (title, infobox, categories) and the article underneath. A build step turns them into this site, so the wiki can be hosted for free on GitHub Pages. See [[Help:Editing]].
+Every page is a plain text file with a short header (title, infobox, categories) and the article underneath. A build step turns them into this site, and every saved edit rebuilds it. See [[Help:Editing]].
 
 ## Rules
 
@@ -27,8 +27,8 @@ Every page is a plain text file with a short header (title, infobox, categories)
 
 :::faq
 Can I edit? | Yes. Press **Edit** on any page, or type a title into the box on the main page to start a new one.
-Do I need an account? | Not to write. Accounts come later; for now an edit is published through GitHub.
-Where do images go? | In `static/images/`. See [[Help:Editing#Images and galleries]].
+Do I need an account? | Not to read. To edit, sign in with Discord; members of the Yedits Discord can save.
+How do I add images? | Upload them from the editor's **Image** button. See [[Help:Editing#Images and galleries]].
 How do I add a widget? | In the editor, press **+ Widget**. Every widget is listed on [[Special:Templates]].
 :::
 
