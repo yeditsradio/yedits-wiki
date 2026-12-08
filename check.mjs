@@ -64,3 +64,23 @@ infobox:
   assert(read('dist/wiki/Yedits/index.html').includes('<span class="userbox" style="--c:#2d5a3d">'), 'template styles survive');
 }
 console.log('ok: xss');
+
+// editor: every widget's form reads back what it wrote, and a page splits into blocks that cover its body
+{
+  const { WIDGETS, widgetSnippet, readWidget, withExtra, splitBlocks, widgetAt, parseFront } = await import('./src/wikitext.js');
+  const yeboxes = JSON.parse(read('content/_yeboxes.json'));
+  for (const w of WIDGETS.filter((x) => x.id !== 'ref' && x.id !== 'tabs')) {
+    const snip = widgetSnippet(w, Object.fromEntries(w.fields.map((f) => [f.k, f.ex])));
+    const r = readWidget(snip, { yeboxes });
+    assert.equal(r && withExtra(widgetSnippet(r.w, r.vals), r.extra), snip, `widget form round trip: ${w.id}`);
+  }
+  const r = readWidget('{{yebox|leak|title=T|category=Kept}}', { yeboxes });
+  assert(r.w.id === 'yebox' && r.vals.title === 'T' && r.extra.join() === 'category=Kept', 'preset yebox keeps unknown parameters');
+  const { body } = parseFront(read('content/yedits.md'));
+  const bl = splitBlocks(body);
+  assert(bl.every((b, i) => b.end > b.start && (!i || b.start > bl[i - 1].end)) && body.slice(bl.at(-1).end).trim() === '', 'blocks are ordered and cover the body');
+  assert(bl.some((b) => body.slice(b.start, b.end) === '{{yebox|construction}}'), 'a banner line is its own block');
+  const t = ':::tabs\n::tab A\n{{stub}}\n:::';
+  assert.deepEqual(widgetAt(t, t.indexOf('stub')), { start: t.indexOf('{{'), end: t.indexOf('}}') + 2 }, 'cursor picks the innermost widget');
+}
+console.log('ok: editor');

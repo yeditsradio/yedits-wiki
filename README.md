@@ -27,7 +27,7 @@ All text is placeholder. The one example article, `content/yedits.md` (the **Yed
 
 ## Editing
 
-`/special/edit/?page=Title` is the editor: toolbar, **+ Widget** dialog (form + live preview for every widget), live page preview, autosaved drafts, "Show changes" diff, section editing, red links and Talk tabs that open it. The preview uses the same renderer as the build (`src/wikitext.js`), so a mistake shows as an error before saving. Signed-in Discord members save with one click; without the server (a plain static copy) the editor falls back to GitHub links (`REPO=owner/name`) or a `.md` download.
+`/special/edit/?page=Title` is the editor: toolbar, **+ Widget** dialog (form + live preview for every widget), live page preview, **Simple editing** (click the page to type into it; widgets and presets open their form, prefilled), **Edit widget** for the widget under the cursor, a **Page details** form for the front matter, autosaved drafts, "Show changes" diff, section editing, red links and Talk tabs that open it. The preview uses the same renderer as the build (`src/wikitext.js`), so a mistake shows as an error before saving. Signed-in Discord members save with one click; without the server (a plain static copy) the editor falls back to GitHub links (`REPO=owner/name`) or a `.md` download.
 
 Community templates: any `Template:Name` page; `{{{1}}}`, `{{{name|default}}}`, `{{#if:x|then|else}}`.
 

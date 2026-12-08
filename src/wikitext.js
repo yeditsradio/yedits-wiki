@@ -60,6 +60,7 @@ export function parseFront(src) {
     if (LIST_KEYS.has(k)) (meta[k] ||= []).push(v);
     else meta[k] = v;
   }
+  for (const k in meta) if (meta[k] && typeof meta[k] === 'object' && !Array.isArray(meta[k]) && !Object.keys(meta[k]).length) meta[k] = '';
   return { meta, body: src.slice(m[0].length) };
 }
 export const pageFrom = (meta, body, file = '') => ({ ...meta, ...(meta.color ? { color: col(meta.color) } : {}), file, body, categories: [...(meta.categories || [])], related: meta.related || [], authors: meta.authors || [], aliases: meta.aliases || [] });
@@ -74,19 +75,24 @@ const BANNERS = {
 
 // Widget catalogue: drives the editor's "Insert widget" dialog and Special:Templates.
 // Field k: digits = positional arg, otherwise key=value. ex = example value for docs.
-const F = (k, label, ex = '', type = 'text', opts) => ({ k, label, ex, type, opts });
+const F = (k, label, ex = '', type = 'text', opts, ph = '') => ({ k, label, ex, type, opts, ph });
+// preset text can be replaced; blank keeps the standard wording (shown as the placeholder)
+const own = (k, label, std) => F(k, `${label} (blank keeps the standard text)`, '', 'text', null, std);
+const banner = (id, desc) => ({ id, group: 'Notices', desc, fields: [own('title', 'Heading', BANNERS[id][1]), own('1', 'Text', BANNERS[id][2])] });
+const GIGA = ['This article is a GIGASTUB.', 'It is barely an article. The Yedits Wiki needs you to expand it, urgently.'];
+const NOTASTUB = 'This page is <b>not</b> a stub. This is all there is to know about this subject.';
 const lines = (v) => String(v || '').split('\n').map((l) => l.trim()).filter(Boolean);
 export const WIDGETS = [
-  { id: 'stub', group: 'Notices', desc: 'Stub banner. Adds the page to Stubs.', fields: [] },
-  { id: 'gigastub', group: 'Notices', desc: 'The big, loud stub banner.', fields: [] },
-  { id: 'notastub', group: 'Notices', desc: '"This page is not a stub" line.', fields: [] },
-  { id: 'example', group: 'Notices', desc: 'Marks placeholder text.', fields: [] },
-  { id: 'unverified', group: 'Notices', desc: '"Needs sources" banner.', fields: [] },
-  { id: 'cleanup', group: 'Notices', desc: '"Needs cleanup" banner.', fields: [F('1', 'Reason', 'Placeholder reason.')] },
-  { id: 'disambig', group: 'Notices', desc: 'Disambiguation page notice.', fields: [] },
+  banner('stub', 'Stub banner. Adds the page to Stubs.'),
+  { id: 'gigastub', group: 'Notices', desc: 'The big, loud stub banner.', fields: [own('title', 'Heading', GIGA[0]), own('1', 'Text', GIGA[1])] },
+  { id: 'notastub', group: 'Notices', desc: '"This page is not a stub" line.', fields: [own('1', 'Text', NOTASTUB.replace(/<\/?b>/g, ''))] },
+  banner('example', 'Marks placeholder text.'),
+  banner('unverified', '"Needs sources" banner.'),
+  banner('cleanup', '"Needs cleanup" banner.'),
+  banner('disambig', 'Disambiguation page notice.'),
   { id: 'main', group: 'Notices', desc: '"Main article:" hatnote.', fields: [F('1', 'Page', 'Yedits', 'page')] },
   { id: 'about', group: 'Notices', desc: '"This article is about…" hatnote.', fields: [F('1', 'This page is about', 'the placeholder topic'), F('2', 'For', 'something else'), F('3', 'see page', 'Help:Editing', 'page')] },
-  { id: 'yebox', group: 'Banners', label: 'Yebox (preset)', desc: 'Image banner from a preset in content/_yeboxes.json.', fields: [F('1', 'Preset', 'goated', 'select', 'yeboxes')] },
+  { id: 'yebox', group: 'Banners', label: 'Yebox (preset)', desc: 'Image banner from a preset in content/_yeboxes.json.', fields: [F('1', 'Preset', 'goated', 'select', 'yeboxes'), F('title', 'Title (blank keeps the preset’s)'), F('sub', 'Subtitle (blank keeps the preset’s)'), F('song', 'Song(s), optional: one plays at random', '', 'audio')] },
   { id: 'yebox-custom', name: 'yebox', group: 'Banners', label: 'Yebox (custom)', desc: 'Your own image banner, with a play button if a song is set.', fields: [F('title', 'Title', 'Placeholder banner title'), F('sub', 'Subtitle', 'Placeholder subtitle'), F('from', 'Colour from', '#8c3b2a', 'color'), F('to', 'Colour to', '#3a1a12', 'color'), F('song', 'Song(s), optional: one plays at random', '', 'audio')] },
   { id: 'userbox', group: 'Banners', desc: 'Userbox for user pages.', fields: [F('1', 'Code', 'YE'), F('2', 'Text', 'This user is a placeholder.'), F('3', 'Colour', '#8c3b2a', 'color')] },
   { id: 'audio', group: 'Music & media', desc: 'Music square: a small looping play button for one song.', fields: [F('1', 'Song', 'audio/placeholder-1.mp3', 'audio'), F('2', 'Label', 'Placeholder track')] },
@@ -113,7 +119,7 @@ export const WIDGETS = [
   { id: 'random', group: 'Layout', block: true, label: 'Random pick', desc: 'Shows one of several variants at random on each visit.', fields: [F('items', 'Variants, one per line', 'Placeholder fact A\nPlaceholder fact B')], snip: (v) => `:::random\n${lines(v.items).join('\n---\n')}\n:::` },
   { id: 'poll', group: 'Layout', block: true, desc: 'Poll. Each vote is remembered on the voter’s own device; there is no shared tally.', fields: [F('q', 'Question', 'Placeholder question?'), F('items', 'Options, one per line', 'Option one\nOption two')], snip: (v) => `:::poll ${v.q || 'Question?'}\n${lines(v.items).join('\n')}\n:::` },
   { id: 'pagelist', group: 'Lists', desc: 'Automatic list of pages in a category.', fields: [F('1', 'Category', 'Yedits Wiki', 'cat'), F('limit', 'Max pages', '4'), F('style', 'Style (list or cards)', 'list', 'select', ['list', 'cards'])] },
-  { id: 'createbox', group: 'Lists', desc: 'A box readers can type a title into to start a new page.', fields: [] },
+  { id: 'createbox', group: 'Lists', desc: 'A box readers can type a title into to start a new page.', fields: [own('hint', 'Hint in the box', 'Title of the new page'), own('button', 'Button', 'Create page')] },
   { id: 'navbox', group: 'Lists', desc: 'Navigation box at the bottom of the page.', fields: [F('1', 'Navbox', 'Yedits', 'select', 'navboxes')] },
   { id: 'effect', group: 'Page', desc: 'Page-wide effect. Readers can turn effects off.', fields: [F('1', 'Effect', 'snow', 'select', ['snow', 'crt'])] },
 ];
@@ -125,6 +131,68 @@ export function widgetSnippet(w, v) {
   parts.push(...pos, ...w.fields.filter((f) => !/^\d+$/.test(f.k) && v[f.k]).map((f) => `${f.k}=${v[f.k]}`));
   return `{{${parts.join('|')}}}`;
 }
+// Editor support. Top-level blocks of a page body as [{start, end}] offsets: blank lines separate them,
+// except inside ``` / ::: fences or an unclosed {{ }}; a line that is a single block widget is its own block.
+export const BLOCK_TPL = /^\{\{\s*(gigastub|notastub|stub|example|unverified|cleanup|disambig|yebox|quote|navbox|says|youtube|tiktok|video|pagelist|createbox|reflist|main|about|effect|userbox)\b/i;
+const depthOf = (s) => (s.match(/\{\{/g) || []).length - (s.match(/\}\}/g) || []).length;
+export function splitBlocks(body) {
+  const out = []; let cur = null, fence = '', depth = 0, pos = 0;
+  const flush = () => { if (cur) out.push(cur); cur = null; };
+  for (const line of body.split('\n')) {
+    const t = line.trim(), free = !fence && depth === 0;
+    const solo = free && BLOCK_TPL.test(t) && t.endsWith('}}') && depthOf(t) === 0;
+    if (free && (!t || solo)) flush();
+    if (t) { cur ||= { start: pos }; cur.end = pos + line.length; }
+    if (fence) { if (t === fence) fence = ''; }
+    else if (t.startsWith('```')) fence = '```';
+    else if (/^:::\w/.test(t)) fence = ':::';
+    else depth = Math.max(0, depth + depthOf(line));
+    if (solo) flush();
+    pos += line.length + 1;
+  }
+  flush();
+  return out;
+}
+// the innermost {{widget}} or :::block::: around a cursor position, as {start, end}
+export function widgetAt(text, pos) {
+  const stack = []; let best = null;
+  for (let i = 0; i < text.length - 1; i++) {
+    const two = text.slice(i, i + 2);
+    if (two === '{{') { stack.push(i); i++; }
+    else if (two === '}}' && stack.length) { const s = stack.pop(); if (s <= pos && pos <= i + 2 && (!best || s > best.start)) best = { start: s, end: i + 2 }; i++; }
+  }
+  if (best) return best;
+  for (const m of text.matchAll(/^:::\w[^\n]*\n[\s\S]*?^:::$/gm)) if (pos >= m.index && pos <= m.index + m[0].length) return { start: m.index, end: m.index + m[0].length };
+  return null;
+}
+// split on | outside nested {{ }} and [[ ]]
+const topSplit = (s) => { const out = ['']; let d = 0; for (let i = 0; i < s.length; i++) { const two = s.slice(i, i + 2); if (two === '{{' || two === '[[') { d++; out[out.length - 1] += two; i++; } else if ((two === '}}' || two === ']]') && d) { d--; out[out.length - 1] += two; i++; } else if (s[i] === '|' && !d) out.push(''); else out[out.length - 1] += s[i]; } return out; };
+const wholeTpl = (s) => { let d = 0; for (let i = 0; i < s.length - 1; i++) { const two = s.slice(i, i + 2); if (two === '{{') { d++; i++; } else if (two === '}}') { d--; i++; if (!d && i < s.length - 1) return false; } } return d === 0; };
+// Widget source back into its form: { w, vals, extra } (extra = parameters the form has no box for, kept as they are), or null.
+export function readWidget(src, { yeboxes = {}, community = [] } = {}) {
+  const s = src.trim();
+  const blk = s.match(/^:::(\w+)(?:[ \t]+([^\n]*))?\n([\s\S]*?)\n?:::$/);
+  if (blk) {
+    const [, id, arg = '', inner] = blk; const w = WIDGETS.find((x) => x.id === id && x.snip);
+    if (!w || id === 'tabs') return null;
+    if (id === 'random') { const vs = inner.split(/^---$/m).map((v) => v.trim()); return vs.some((v) => v.includes('\n')) ? null : { w, vals: { items: vs.join('\n') }, extra: [] }; }
+    if (id === 'quotes') return { w, vals: { items: lines(inner).map((l) => l.replace(/^>\s*/, '')).join('\n') }, extra: [] };
+    return { w, vals: { items: inner, q: arg.trim() }, extra: [] };
+  }
+  if (!/^\{\{[\s\S]*\}\}$/.test(s) || !wholeTpl(s)) return null;
+  const parts = topSplit(s.slice(2, -2)); const name = parts.shift().trim(); const lname = name.toLowerCase();
+  const args = [], named = {};
+  for (const a of parts) { const kv = a.match(/^\s*([a-z_]+)\s*=([\s\S]*)$/); if (kv) named[kv[1]] = kv[2].trim(); else args.push(a.trim()); }
+  let w;
+  if (lname === 'yebox' && !(args[0] && yeboxes[args[0]])) { w = WIDGETS.find((x) => x.id === 'yebox-custom'); if (args[0]) { named.title ??= args[0]; args.shift(); } }
+  else w = WIDGETS.find((x) => !x.snip && (x.name || x.id) === lname) || community.find((x) => key(x.id) === lname);
+  if (!w) return null;
+  const vals = {}, pos = w.fields.filter((f) => /^\d+$/.test(f.k)).length;
+  for (const f of w.fields) vals[f.k] = (/^\d+$/.test(f.k) ? args[f.k - 1] : named[f.k]) ?? '';
+  const extra = [...args.slice(pos), ...Object.entries(named).filter(([k]) => !w.fields.some((f) => f.k === k)).map(([k, v]) => `${k}=${v}`)];
+  return { w, vals, extra };
+}
+export const withExtra = (snip, extra = []) => (extra.length && snip.endsWith('}}') ? `${snip.slice(0, -2)}|${extra.join('|')}}}` : snip);
 // parameters a user template reads: {{{1}}}, {{{name|default}}}
 export const templateParams = (body) => [...new Set([...body.matchAll(/\{\{\{([^{}|]+)/g)].map((m) => m[1].trim()))];
 
@@ -151,7 +219,7 @@ export function createWiki(ctx) {
     if (/^special:/i.test(t)) return `<a href="${BASE}special/${t.slice(8).trim().replace(/([a-z])([A-Z])/g, '$1-$2').replace(/\s+/g, '-').toLowerCase()}/">${esc(label)}</a>`;
     const p = t ? find(t) : from;
     ctx.onLink?.(from, t, t ? p : from);
-    if (!p) return `<a class="wl new" href="${editUrl(t)}" title="${esc(t)} (page does not exist; click to create it)">${esc(label)}</a>`;
+    if (!p) return `<a class="wl new" data-new="${esc(t)}" href="${editUrl(t)}" title="${esc(t)} (page does not exist; click to create it)">${esc(label)}</a>`;
     return `<a class="wl" data-page="${esc(p.title)}" href="${wikiUrl(p.title, hash && anchor(hash))}">${esc(label)}</a>`;
   }
   const links = (s, from) => s.replace(LINK_RE, (_, t, l, tail) => link(t.trim(), (l || t).trim() + tail, from));
@@ -196,8 +264,8 @@ export function createWiki(ctx) {
     for (const a of rawArgs.map((x) => x.trim())) { const m = a.match(/^\s*([a-z_]+)\s*=([\s\S]*)$/); if (m) named[m[1]] = m[2].trim(); else args.push(a); }
     const block = (html) => `\n\n${html}\n\n`;
     switch (name) {
-      case 'gigastub': addCat(page, 'Stubs'); return block(`<div class="gigastub"><div class="gs-big">STUB</div><div><b>This article is a GIGASTUB.</b><span>It is barely an article. The Yedits Wiki needs you to expand it, urgently.</span></div></div>`);
-      case 'notastub': return block(`<p class="notastub"><span class="ns-ico">✓</span><i>This page is <b>not</b> a stub. This is all there is to know about this subject.</i></p>`);
+      case 'gigastub': addCat(page, 'Stubs'); return block(`<div class="gigastub"><div class="gs-big">STUB</div><div><b>${named.title || GIGA[0]}</b><span>${args[0] || GIGA[1]}</span></div></div>`);
+      case 'notastub': return block(`<p class="notastub"><span class="ns-ico">✓</span><i>${args[0] || NOTASTUB}</i></p>`);
       case 'yebox':
         if (args[0] && ctx.yeboxes[args[0]]) return yebox({ ...ctx.yeboxes[args[0]], ...named }, page);
         if (!named.title && !args[0]) throw new Error(`${page.file || page.title}: {{yebox}} needs a preset or title=`);
@@ -230,7 +298,7 @@ export function createWiki(ctx) {
       case 'main': return `\n<div class="hatnote">Main article: ${link(args[0], args[0], page)}</div>\n`;
       case 'quote': return `\n<figure class="quotebox"><blockquote>${args[0]}</blockquote>${args[1] ? `<figcaption>${args[1]}</figcaption>` : ''}</figure>\n`;
       case 'reflist': return '\n\n@@REFLIST@@\n\n';
-      case 'createbox': return block(`<form class="createbox" action="${BASE}special/edit/"><input name="page" placeholder="Title of the new page" required aria-label="New page title"><button>Create page</button></form>`);
+      case 'createbox': return block(`<form class="createbox" action="${BASE}special/edit/"><input name="page" placeholder="${esc(strip(named.hint || 'Title of the new page'))}" required aria-label="New page title"><button>${named.button || 'Create page'}</button></form>`);
       case 'pagelist': {
         // ponytail: sees front-matter categories plus any added by pages rendered earlier; banner-added ones on later pages are missed
         const list = ctx.pages.filter((p) => p.categories.includes(args[0]) && p !== page).sort((a, b) => a.title.localeCompare(b.title)).slice(0, +named.limit || 50);
@@ -245,7 +313,7 @@ export function createWiki(ctx) {
     if (BANNERS[name]) {
       const [kind, head, text, cat] = BANNERS[name];
       addCat(page, cat);
-      return `\n\n<div class="banner banner-${kind}"><span class="banner-icon"></span><div><b>${head}</b> ${args[0] ? esc(args[0]) : text}</div></div>\n`;
+      return `\n\n<div class="banner banner-${kind}"><span class="banner-icon"></span><div><b>${named.title || head}</b> ${args[0] || text}</div></div>\n`;
     }
     // community templates: Template:Name pages, with {{{1}}} / {{{name|default}}} parameters
     const ut = ctx.templates?.get(key(name));
