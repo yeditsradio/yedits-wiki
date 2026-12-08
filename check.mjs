@@ -23,10 +23,10 @@ assert(read('dist/wiki/Example_page/index.html').includes('/wiki/Yedits/'), 'ali
 assert.equal(count(/class="g-item"/g), 6, 'gallery');
 assert(ex.includes('Edit by <a class="wl" data-page="User:PlaceholderEditor"') || ex.includes('Edit by <a class="wl new"'), 'community template expands with links and #if');
 assert(ex.includes('id="cite-1"') && ex.includes('href="#cite-1"'), 'footnotes');
-for (const cls of ['timeline', 'faq', 'poem', 'rand', 'poll', 'qrot', 'tabbox', 'embed', 'embed tiktok', 'video', 'pagelist|cards', 'createbox', 'gigastub', 'notastub', 'userbox', 'says', 'fx-rainbow', 'fx-glow', 'fx-shake', 'fx-spoiler', 'fx-tip', 'greentext', 'quotebox', 'hatnote', 'yebox', 'theme-song', 'navbox', 'sec-edit', 'banner banner-warn'])
+for (const cls of ['timeline', 'faq', 'poem', 'rand', 'poll', 'qrot', 'tabbox', 'embed', 'embed tiktok', 'video', 'pagelist|cards', 'createbox', 'gigastub', 'notastub', 'userbox', 'says', 'fx-rainbow', 'fx-glow', 'fx-shake', 'fx-spoiler', 'fx-tip', 'greentext', 'quotebox', 'hatnote', 'yebox', 'navbox', 'sec-edit', 'banner banner-warn'])
   assert(new RegExp(`class="(${cls})"`).test(ex), `example page is missing .${cls}`);
 assert(/data-srcs="\[/.test(ex), 'multi-song sound widget');
-assert(ex.includes('data-effect="snow"'), 'page effect');
+assert(!ex.includes('data-effect='), 'example page has no page effect');
 assert(read('dist/wiki/Yedits/index.html').includes('/special/edit/?page=Talk%3AYedits'), 'missing talk page links to editor');
 assert(fs.existsSync('dist/file/cover.svg/index.html'), 'file page');
 for (const f of ['special/edit/index.html', 'special/templates/index.html', 'special/special-pages/index.html', 'special/statistics/index.html', 'special/orphaned-pages/index.html', 'assets/marked.esm.js', 'assets/wikitext.js', 'assets/editor.js', 'source/yedits.md', 'videos/placeholder.mp4']) assert(fs.existsSync(`dist/${f}`), `missing dist/${f}`);

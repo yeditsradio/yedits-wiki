@@ -13,8 +13,6 @@ created: 2026-12-08
 updated: 2026-12-08
 authors: [Eyad, PlaceholderEditor, AnotherEditor]
 summary: Placeholder page showing every feature
-theme_song: [audio/placeholder-1.mp3, audio/placeholder-2.mp3, audio/placeholder-4.mp3, audio/placeholder-3.mp3]
-theme_title: Theme song (one of four, shuffled)
 infobox_type: Placeholder
 infobox:
   Type: Placeholder value
@@ -36,7 +34,7 @@ onthisday: 01-01 | 20XX: Another placeholder anniversary.
 {{yebox|goated|title=This page is a <u>placeholder</u>.|sub=Every widget on the wiki appears somewhere below.}}
 {{yebox|construction}}
 {{yebox|leak|title=Placeholder banner three|sub=Three or more banners in a row fold behind an Expand button.}}
-{{yebox|title=Custom banner with a song|sub=Press play: it plays in the now-playing dock.|from=#2d5a3d|to=#14281b|song=audio/placeholder-3.mp3, audio/placeholder-4.mp3}}
+{{yebox|title=Custom banner with a song|sub=Press play: one of four songs, picked when the page loads.|from=#2d5a3d|to=#14281b|song=audio/placeholder-1.mp3, audio/placeholder-2.mp3, audio/placeholder-3.mp3, audio/placeholder-4.mp3}}
 
 **Yedits** is a placeholder lead paragraph. Replace it with one or two sentences that say what the subject is. It can link to [[Help:Editing|another page]], to [[#Text and formatting|a section on the same page]], or to a page that does not exist yet, such as [[Placeholder article]], which shows red.<ref>Placeholder footnote. Put the link or post that backs up the sentence here.</ref> Hover a blue link to see a preview of that page.
 
@@ -111,7 +109,7 @@ exactly where you put it
 - {{audio|audio/placeholder-4.mp3|Placeholder track three (demo loop)}}
 - {{audio|audio/placeholder-1.mp3, audio/placeholder-2.mp3, audio/placeholder-3.mp3|Shuffled square: one of three songs, picked when the page loads}}
 
-Every sound loops. Give a sound widget several songs (separated by commas) and it picks one at random each time the page loads; it keeps that song until the page is refreshed. The theme song in the infobox and every play button share one small player at the bottom of the screen.
+Every sound loops. Give a sound widget several songs (separated by commas) and it picks one at random each time the page loads; it keeps that song until the page is refreshed. Every play button shares one small player at the bottom of the screen.
 
 ### Gallery
 
@@ -203,6 +201,5 @@ Pages in the "Yedits Wiki" category, listed by the wiki itself:
 - [[Yedits Wiki:Manual of Style]]
 - [[Placeholder see-also page]]
 
-{{effect|snow}}
 {{navbox|Yedits}}
 {{navbox|Placeholder}}

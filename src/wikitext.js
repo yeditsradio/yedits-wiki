@@ -319,12 +319,11 @@ export function createWiki(ctx) {
     return `<details class="navbox" open${nb.color ? ` style="--nb:${esc(nb.color)}"` : ''}><summary><span class="vte">v · t · e</span>${esc(nb.title)}</summary><table>${rows}</table></details>`;
   }
 
-  const themeSong = (p) => (p.theme_song ? `<div class="theme-song">${sq(p.theme_song, p.theme_title || p.title, p.color, p)}<span><small>Theme song</small><b>${esc(p.theme_title || 'Play')}</b></span></div>` : '');
   function infobox(p) {
-    if (!p.infobox) return themeSong(p);
+    if (!p.infobox) return '';
     const rows = Object.entries(p.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${safeUrls(links(clean(v), p))}</td></tr>`).join('');
     const sum = Object.values(p.infobox).slice(0, 2).map((v) => plain(v)).join(', ');
-    return `<aside class="infobox" style="--c:${esc(p.color || '#6b6b6b')}">${cover(p, 'ib-cover')}${themeSong(p)}<details open><summary><b>Quick facts</b> <span class="ib-sum">${esc(p.infobox_type || '')}${p.infobox_type && sum ? ' · ' : ''}${esc(sum)}</span></summary><table>${rows}</table></details></aside>`;
+    return `<aside class="infobox" style="--c:${esc(p.color || '#6b6b6b')}">${cover(p, 'ib-cover')}<details open><summary><b>Quick facts</b> <span class="ib-sum">${esc(p.infobox_type || '')}${p.infobox_type && sum ? ' · ' : ''}${esc(sum)}</span></summary><table>${rows}</table></details></aside>`;
   }
 
   return { find, link, inline, render, renderNavbox, infobox, cover, card, sq, wikiUrl, catUrl, editUrl, fileUrl };

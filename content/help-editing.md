@@ -50,7 +50,7 @@ Every widget, with its code and a live example, is on [[Special:Templates]]. The
 |---|---|
 | `{{stub}}` / `{{gigastub}}` | Stub banners |
 | `{{yebox|goated}}` | Image banner from a preset in `content/_yeboxes.json` |
-| `{{audio|audio/x.mp3|Label}}` | Looping music square. List several files, `audio/a.mp3, audio/b.mp3`, and one is picked at random on each page load. Works the same for a yebox `song=` and the infobox `theme_song: [a.mp3, b.mp3]` |
+| `{{audio|audio/x.mp3|Label}}` | Looping music square. List several files, `audio/a.mp3, audio/b.mp3`, and one is picked at random on each page load. Works the same for a yebox `song=`. |
 | `{{youtube|URL}}` / `{{tiktok|URL}}` | Video embeds |
 | `{{pagelist|Eras|style=cards}}` | Automatic list of a category's pages |
 | `{{createbox}}` | Box for starting a new page |

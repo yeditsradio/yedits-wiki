@@ -70,7 +70,7 @@ const { find, link, inline, renderNavbox, infobox, cover, card, wikiUrl, catUrl,
 for (const p of pages) {
   try { Object.assign(p, wiki.render(p)); wiki.infobox(p); } catch (e) {
     problem(e.message);
-    Object.assign(p, { image: '', infobox: null, theme_song: '', toc: [], excerpt: '', html: `<div class="banner banner-warn"><span class="banner-icon"></span><div><b>This page has a mistake and can't be shown.</b> ${esc(e.message)}. <a href="${editUrl(p.title)}">Edit the page</a> to fix it.</div></div><pre><code>${esc(p.body)}</code></pre>` });
+    Object.assign(p, { image: '', infobox: null, toc: [], excerpt: '', html: `<div class="banner banner-warn"><span class="banner-icon"></span><div><b>This page has a mistake and can't be shown.</b> ${esc(e.message)}. <a href="${editUrl(p.title)}">Edit the page</a> to fix it.</div></div><pre><code>${esc(p.body)}</code></pre>` });
   }
 }
 if (problems.length && process.env.STRICT) { console.error(`${problems.length} problem(s), STRICT build failed`); process.exit(1); }
