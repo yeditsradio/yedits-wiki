@@ -378,7 +378,7 @@ export function createWiki(ctx) {
       const [, id, text, rest] = s.match(/^<h2 id="([^"]*)">([\s\S]*?)<\/h2>\n?([\s\S]*)$/);
       return `<section class="sec" id="sec-${id}"><h2 id="${id}"><button class="sec-toggle" aria-label="Collapse section" aria-expanded="true"></button>${text}${ctx.editLinks && page.file ? `<a class="sec-edit" href="${editUrl(page.title, id)}" aria-label="Edit section: ${esc(unent(text.replace(/<[^>]+>/g, '')))}">edit</a>` : ''}</h2><div class="sec-body">${rest}</div></section>`;
     }).join('');
-    const firstPara = (lead.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '';
+    const firstPara = ((lead.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '').replace(/<sup class="ref"[\s\S]*?<\/sup>/g, '');
     html = safeUrls(html);
     return { html, toc, excerpt: plain(unent(firstPara.replace(/<[^>]+>/g, ''))).slice(0, 320) };
   }

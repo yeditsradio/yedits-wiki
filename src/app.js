@@ -48,7 +48,7 @@
   const saved = () => JSON.parse(localStorage.getItem('yw-saved') || '[]');
   function syncSave() {
     const t = $('.article')?.dataset.title; const b = $('.save-btn'); if (!t || !b) return;
-    b.setAttribute('aria-pressed', saved().some((x) => x.t === t)); b.textContent = b.getAttribute('aria-pressed') === 'true' ? 'Saved' : 'Save';
+    b.setAttribute('aria-pressed', saved().some((x) => x.t === t)); b.textContent = b.getAttribute('aria-pressed') === 'true' ? 'Bookmarked' : 'Bookmark';
   }
 
   // ---------- search ----------
@@ -126,10 +126,10 @@
     const map = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
     const heads = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean);
     const spy = () => {
-      let cur = heads[0];
+      let cur = null; // above the first heading, (Top) is the current spot
       for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h;
-      links.forEach((a) => a.classList.remove('active'));
-      const a = map.get(cur.id); a.classList.add('active');
+      links.forEach((a) => a.classList.remove('active')); $('.toc-title')?.classList.toggle('active', !cur);
+      const a = cur && map.get(cur.id); a?.classList.add('active');
       $$('.toc li.has-kids').forEach((li) => li.classList.toggle('open', li.contains(a) || li.classList.contains('pinned')));
     };
     addEventListener('scroll', spy, { passive: true }); spy();
@@ -160,14 +160,12 @@
       if (o) { set(o.dataset.k, o.dataset.v); if (o.dataset.k === 'fx') { $('.snow')?.remove(); effects(); } $$(`[data-k="${o.dataset.k}"]`, pop).forEach((x) => x.classList.toggle('on', x === o)); }
       if (e.target.closest('[data-reset]')) { localStorage.removeItem('yw-settings'); for (const k in DEFAULTS) document.documentElement.dataset[k] = DEFAULTS[k]; closePop(); }
     })),
-    theme: () => { const dark = load().theme === 'dark' || (load().theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); set('theme', dark ? 'light' : 'dark'); },
-    saved: (b) => { const s = saved(); togglePop(b, `<div class="pop"><h5>Saved pages</h5>${s.length ? `<ul>${s.map((x) => `<li><a href="${x.u}">${esc(x.t)}</a></li>`).join('')}</ul>` : '<p class="muted">Nothing saved yet. Use “Save” on any article to keep it here (stored in this browser).</p>'}</div>`); },
+    saved: (b) => { const s = saved(); togglePop(b, `<div class="pop"><h5>Bookmarks</h5>${s.length ? `<ul>${s.map((x) => `<li><a href="${x.u}">${esc(x.t)}</a></li>`).join('')}</ul>` : '<p class="muted">No bookmarks yet. Press Bookmark on any article to keep it here. Bookmarks stay in this browser.</p>'}</div>`); },
     save: () => {
       const t = $('.article').dataset.title; let s = saved();
       s = s.some((x) => x.t === t) ? s.filter((x) => x.t !== t) : [{ t, u: location.pathname }, ...s];
-      localStorage.setItem('yw-saved', JSON.stringify(s)); syncSave(); toast(s.some((x) => x.t === t) ? 'Saved to this browser' : 'Removed from saved');
+      localStorage.setItem('yw-saved', JSON.stringify(s)); syncSave(); toast(s.some((x) => x.t === t) ? 'Bookmarked in this browser' : 'Bookmark removed');
     },
-    'win-close': (b) => { const w = $('.win'); w.hidden = !w.hidden; b.textContent = w.hidden ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', !w.hidden); },
     account: async (b) => {
       const m = await me();
       if (!m) return toast('Sign-in works once the wiki is online. Reading is open to everyone.');
@@ -179,8 +177,9 @@
     'copy-link': () => navigator.clipboard.writeText(location.href.split('#')[0]).then(() => toast('Link copied')),
     cite: () => { const t = $('.article').dataset.title; navigator.clipboard.writeText(`“${t}.” Yedits Wiki. ${location.href.split('#')[0]} (accessed ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}).`).then(() => toast('Citation copied')); },
     drawer: () => $('#rail-left').classList.toggle('open'),
-    'rail-switch': (b) => { const toc = $('.toc'), nav = $('.site-nav.alt'); const showNav = nav.hidden; nav.hidden = !showNav; toc.hidden = showNav; $('span', b).textContent = showNav ? 'Contents' : 'Site menu'; },
   };
+  // the menu marks the page you are on
+  $$('.site-nav a').forEach((a) => { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b || !ACTS[b.dataset.act]) return;
     e.preventDefault(); ACTS[b.dataset.act](b);

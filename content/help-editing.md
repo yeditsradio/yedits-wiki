@@ -11,7 +11,7 @@ updated: 2026-12-08
 authors: [Eyad]
 summary: Templates list
 ---
-Press **Edit** on any page (or **edit** next to a section heading) to open the editor. To start a page, follow a red link, use **Create a page** in the menu, or type a title into the box on the main page.
+Press **Edit** on any page (or **edit** next to a section heading) to open the editor. To start a page, follow a red link, or use **Create a page** in the menu.
 
 The editor has a toolbar, a live preview that renders exactly like the published page, and **+ Widget**, which lets you fill in any widget with a form and see it before inserting. Drafts save in your browser as you type. **Show changes** lists what you changed, and the preview warns you about anything that would break the page, like a misspelt widget or missing image.
 

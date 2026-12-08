@@ -26,7 +26,7 @@ Every page is a plain text file with a short header (title, infobox, categories)
 ## Questions
 
 :::faq
-Can I edit? | Yes. Press **Edit** on any page, or type a title into the box on the main page to start a new one.
+Can I edit? | Yes. Press **Edit** on any page, or use **Create a page** in the menu to start a new one.
 Do I need an account? | Not to read. To edit, sign in with Discord; members of the Yedits Discord can save.
 How do I add images? | Upload them from the editor's **Image** button. See [[Help:Editing#Images and galleries]].
 How do I add a widget? | In the editor, press **+ Widget**. Every widget is listed on [[Special:Templates]].

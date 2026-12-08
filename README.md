@@ -19,7 +19,7 @@ All text is placeholder. The one example article, `content/yedits.md` (the **Yed
 
 ## Layout
 
-- `content/*.md`: one page per file. Front matter sets the title, infobox, categories, aliases (redirects), related chips, `dyk:` and `onthisday:` lines for the main page. See `content/help-editing.md` for the syntax.
+- `content/*.md`: one page per file. Front matter sets the title, infobox, categories, aliases (redirects), related pages, `dyk:` and `onthisday:` lines for the main page. See `content/help-editing.md` for the syntax.
 - `content/_navboxes.json`: navboxes. `content/_main.json`: main-page news, missions, extra portals.
 - `src/style.css`, `src/app.js`: reader UI (settings, search, hover previews, TOC, saved pages). Copied to `dist/assets/`.
 - `build.mjs`: the generator. A page with a mistake (unknown template, missing image, duplicate title) is published with an error notice instead of failing the whole site; `STRICT=1` (used by `npm run check`) fails instead.
@@ -38,7 +38,7 @@ Community templates: any `Template:Name` page; `{{{1}}}`, `{{{name|default}}}`, 
 - DynamicPageList → `{{pagelist}}` · InputBox → `{{createbox}}` · YouTube / TimedMediaHandler → `{{youtube}}`, `{{tiktok}}`, `{{video}}`, `{{audio}}`
 - ParserFunctions → `#if` in templates · MultimediaViewer → lightbox · Popups → hover previews · ContributionScores → leaderboard · CiteThisPage → Cite
 - MediaWiki core: talk pages, redirects (aliases), What links here, Special:SpecialPages, Statistics, Orphaned/Dead-end/Uncategorized/Short/Most-linked reports
-- Wikiwand: TOC rail, reader settings (theme, fonts, width, size, links, cover), related chips, saved pages, search; its AI tools stand in as `:::timeline` and `:::faq`
+- Wikiwand: TOC rail, reader settings (theme, fonts, width, size, links, cover), related pages, bookmarks, search; its AI tools stand in as `:::timeline` and `:::faq`
 - Skipped on purpose (need a server or accounts): CheckUser, AbuseFilter, Moderation, Echo notifications, OATHAuth, Scribunto/Lua, Kartographer, Math, shared poll tallies, language switcher
 
 ## Accounts and saving

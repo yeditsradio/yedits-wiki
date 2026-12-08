@@ -78,24 +78,20 @@ if (problems.length && process.env.STRICT) { console.error(`${problems.length} p
 // ---------- page chrome ----------
 const icon = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
   bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
-  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
   more: '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>',
 };
 const svg = (n) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[n]}</svg>`;
 
+// The left menu: the same short list on every page (About, Manual of Style, Privacy and Yedits links live in the footer).
 const SITE_NAV = [
-  ['Main page', BASE], ['Recent changes', `${BASE}special/recent-changes/`], ['Random page', `${BASE}special/random/`],
-  ['Create a page', `${BASE}special/edit/`], ['All pages', `${BASE}special/all-pages/`], ['Categories', `${BASE}special/categories/`], ['Files', `${BASE}special/files/`], ['Special pages', `${BASE}special/special-pages/`],
-  ['About the wiki', wikiUrl('Yedits Wiki:About')], ['Manual of Style', wikiUrl('Yedits Wiki:Manual of Style')], ['Help: editing', wikiUrl('Help:Editing')],
+  ['Main page', BASE], ['Recent changes', `${BASE}special/recent-changes/`], ['All pages', `${BASE}special/all-pages/`], ['Categories', `${BASE}special/categories/`],
+  ['Random page', `${BASE}special/random/`], ['Create a page', `${BASE}special/edit/`], ['Help', wikiUrl('Help:Editing')], ['Special pages', `${BASE}special/special-pages/`],
 ];
-const siteNav = `<nav class="site-nav" aria-label="Site"><div class="rail-label">Yedits Wiki</div>${SITE_NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}
-  <div class="rail-label">Yedits</div><a href="https://yedits.xyz" rel="noopener">yedits.xyz</a><a href="https://www.tiktok.com/@yeditsradio" rel="noopener">@yeditsradio on TikTok</a></nav>`;
+const siteNav = () => `<nav class="site-nav" aria-label="Site"><div class="rail-label">Menu</div>${SITE_NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>`;
 
 function tocHtml(toc, title) {
   const items = [];
@@ -103,9 +99,11 @@ function tocHtml(toc, title) {
     if (h.depth === 2) items.push({ ...h, kids: [] });
     else if (h.depth === 3 && items.length) items.at(-1).kids.push(h);
   }
-  return `<nav class="toc" aria-label="Contents"><a class="toc-title" href="#top">${esc(title)}</a><ol>${items.map((h) => `<li${h.kids.length ? ' class="has-kids"' : ''}>${h.kids.length ? '<button class="toc-exp" aria-label="Expand"></button>' : ''}<a href="#${h.id}">${h.text}</a>${h.kids.length ? `<ol>${h.kids.map((k) => `<li><a href="#${k.id}">${k.text}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol></nav>`;
+  return `<nav class="toc" aria-label="Contents"><div class="rail-label">Contents</div><a class="toc-title" href="#top">(Top)</a><ol>${items.map((h) => `<li${h.kids.length ? ' class="has-kids"' : ''}>${h.kids.length ? '<button class="toc-exp" aria-label="Expand"></button>' : ''}<a href="#${h.id}">${h.text}</a>${h.kids.length ? `<ol>${h.kids.map((k) => `<li><a href="#${k.id}">${k.text}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol></nav>`;
 }
 
+const TOOLS = [['account', 'Account: sign in with Discord'], ['search', 'Search (/)'], ['saved', 'Bookmarks'], ['settings', 'Reading settings: theme, fonts, size']]
+  .map(([a, t]) => `<button class="icon-btn" data-act="${a}" title="${t}" aria-label="${t.split(':')[0].replace(/ \(.*/, '')}">${svg({ saved: 'bookmark', account: 'user' }[a] || a)}</button>`).join('');
 function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', image = '', script = '', canonical = '' }) {
   return `<!doctype html>
 <html lang="en">
@@ -128,19 +126,11 @@ function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', imag
   <a class="wordmark" href="${BASE}">Yedits <small>Wiki</small></a>
   ${rail}
 </aside>
-<header class="topbar"><button class="icon-btn" data-act="drawer" aria-label="Menu">${svg('menu')}</button><a class="wordmark" href="${BASE}">Yedits <small>Wiki</small></a><button class="icon-btn" data-act="search" aria-label="Search">${svg('search')}</button></header>
-<nav class="rail-right" aria-label="Tools">
-  <button class="icon-btn" data-act="account" title="Account: sign in with Discord" aria-label="Account">${svg('user')}</button>
-  <button class="icon-btn" data-act="search" title="Search  /" aria-label="Search">${svg('search')}</button>
-  <a class="icon-btn" href="${BASE}" title="Main page" aria-label="Main page">${svg('home')}</a>
-  <a class="icon-btn" href="${BASE}special/random/" title="Random page" aria-label="Random page">${svg('dice')}</a>
-  <button class="icon-btn" data-act="saved" title="Saved pages" aria-label="Saved pages">${svg('bookmark')}</button>
-  <button class="icon-btn" data-act="settings" title="Reading settings" aria-label="Reading settings">${svg('settings')}</button>
-  <button class="icon-btn" data-act="theme" title="Toggle dark mode" aria-label="Toggle dark mode">${svg('moon')}</button>
-</nav>
+<header class="topbar"><button class="icon-btn" data-act="drawer" aria-label="Menu">${svg('menu')}</button><a class="wordmark" href="${BASE}">Yedits <small>Wiki</small></a><span class="topbar-tools">${TOOLS}</span></header>
+<nav class="rail-right" aria-label="Tools">${TOOLS}</nav>
 <main id="content">
 ${body}
-<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label. · <a href="${wikiUrl('Yedits Wiki:About')}">About</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a> · <a href="${wikiUrl('Yedits Wiki:Privacy')}">Privacy</a></footer>
+<footer class="site-foot">Text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless noted. ${SITE} is a fan project and is not affiliated with Kanye West or any label.<br><a href="${wikiUrl('Yedits Wiki:About')}">About the wiki</a> · <a href="${wikiUrl('Yedits Wiki:Manual of Style')}">Manual of Style</a> · <a href="${wikiUrl('Yedits Wiki:Privacy')}">Privacy</a> · <a href="https://yedits.xyz" rel="noopener">yedits.xyz</a> · <a href="https://www.tiktok.com/@yeditsradio" rel="noopener">Yedits on TikTok</a></footer>
 </main>
 <div id="layer"></div>
 </body>
@@ -165,12 +155,11 @@ function article(p) {
     ${talkTab}
     <span class="tabs-gap"></span>
     <span class="tab on">Read</span><a class="tab" href="${editUrl(p.title)}">Edit</a><a class="tab" href="${histHref}">History</a>
-    <button class="tab save-btn" data-act="save" aria-pressed="false">Save</button>
+    <button class="tab save-btn" data-act="save" aria-pressed="false">Bookmark</button>
     <details class="tab-more"><summary class="tab" aria-label="More tools">${svg('more')}</summary><div class="menu">
-      <a href="#backlinks">What links here (${back.length})</a><a href="${BASE}source/${p.file}">View source</a><button data-act="copy-link">Copy link</button><button data-act="cite">Cite this page</button><button onclick="print()">Printable version</button>
+      <button data-act="copy-link">Copy link</button><button data-act="cite">Cite this page</button><button onclick="print()">Print</button>
     </div></details>
   </div>
-  ${related.length ? `<div class="chips">${related.map((r) => `<a class="chip" href="${wikiUrl(r.title)}"><b>${esc(r.title)}</b><span>${esc(r.description || '')}</span></a>`).join('')}</div>` : ''}
 </header>
 ${p.ibHtml}
 <div class="prose">${p.html}</div>
@@ -180,11 +169,11 @@ ${more.length ? `<section class="related"><h2>Related pages</h2><div class="card
 <details class="backlinks" id="backlinks"><summary>What links here · ${back.length} page${back.length === 1 ? '' : 's'}</summary><ul>${back.map((t) => `<li>${link(t, t, p)}</li>`).join('') || '<li>No pages link here yet.</li>'}</ul></details>
 <p class="lastmod">This page was last edited on ${fmtDate(p.updated)}${p.authors.length ? ` by ${p.authors.map(esc).join(', ')}` : ''}.</p>
 </article>`;
-  return shell({ title: p.title, canonical: wikiUrl(p.title), desc: p.description || p.excerpt, rail: `<button class="rail-switch" data-act="rail-switch">${svg('menu')}<span>Site menu</span></button>${tocHtml(p.toc, p.title)}${siteNav.replace('class="site-nav"', 'class="site-nav alt" hidden')}`, body, bodyClass: 'is-article', effect: p.effect, image: p.image && !/^https?:/.test(p.image) ? p.image : '' });
+  return shell({ title: p.title, canonical: wikiUrl(p.title), desc: p.description || p.excerpt, rail: `${siteNav()}${p.toc.length ? tocHtml(p.toc, p.title) : ''}`, body, bodyClass: 'is-article', effect: p.effect, image: p.image && !/^https?:/.test(p.image) ? p.image : '' });
 }
 
 function simplePage(title, inner, desc = '') {
-  return shell({ title, desc, rail: siteNav, body: `<article class="article plain-page" id="top"><header class="art-head"><h1>${title.includes(':') ? `<span class="ns">${esc(title.split(':')[0])}:</span>${esc(title.split(':').slice(1).join(':'))}` : esc(title)}</h1>${desc ? `<p class="art-desc">${esc(desc)}</p>` : ''}</header>${inner}</article>` });
+  return shell({ title, desc, rail: siteNav(), body: `<article class="article plain-page" id="top"><header class="art-head"><h1>${title.includes(':') ? `<span class="ns">${esc(title.split(':')[0])}:</span>${esc(title.split(':').slice(1).join(':'))}` : esc(title)}</h1>${desc ? `<p class="art-desc">${esc(desc)}</p>` : ''}</header>${inner}</article>` });
 }
 
 // ---------- write ----------
@@ -246,12 +235,10 @@ const mainBody = `<div class="home" id="top">
   <p>The Yedits community encyclopedia · <b>${articles.length}</b> ${articles.length === 1 ? 'article' : 'articles'} so far</p>
   <p class="tagline" data-taglines='${esc(JSON.stringify(mainData.taglines))}'>“${esc(mainData.taglines[0])}”</p>
   <button class="hero-search" data-act="search">${svg('search')}<span>Search the wiki…</span><kbd>/</kbd></button>
-  <p class="late"><a href="${wikiUrl('Yedits Wiki:About')}">About the wiki</a> · <a href="${BASE}special/random/">Random article</a> · <a href="${BASE}special/all-pages/">All pages</a></p>
-  <form class="createbox hero-create" action="${BASE}special/edit/"><input name="page" placeholder="Start a new page: type its title" required aria-label="New page title"><button>Create</button></form>
 </section>
 <div class="banner banner-example home-banner"><span class="banner-icon"></span><div><b>Prototype.</b> ${esc(mainData.welcome)}</div></div>
 <div class="grid">
-  <section class="box featured span2"><h2 class="box-h">Featured article${fp ? ' <button class="win-x" data-act="win-close" aria-expanded="true">Hide</button>' : ''}</h2>${fp ? `<div class="win"><div class="win-body"><div class="win-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><a class="more" href="${wikiUrl(fp.title)}">Open article →</a></div></div><div class="prose">${fp.html.replace(/<h2 id="[^"]*"><button[^>]*><\/button>/g, '<h2>').replace(/ id="[^"]*"/g, '')}</div></div></div>` : ''}</section>
+  <section class="box featured span2"><h2 class="box-h">Featured article</h2>${fp ? `<div class="feat-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><p>${esc(fp.excerpt)}</p></div></div>` : '<p class="muted">No featured article yet.</p>'}</section>
   <section class="box"><h2 class="box-h">Did you know…</h2><ul class="dyk">${dyk.slice(0, 5).map(({ d }) => `<li>${inline(d, MAIN)}</li>`).join('')}</ul></section>
   <section class="box daily"><h2 class="box-h">The Daily Ye</h2><div id="daily" data-daily='${esc(JSON.stringify(mainData.daily.map((d) => ({ title: d.title, html: inline(d.text, MAIN), color: find(d.page)?.color || '#333', u: find(d.page) ? wikiUrl(find(d.page).title) : '' }))))}'></div></section>
   <section class="box"><h2 class="box-h">Yedits news</h2><ul class="news">${mainData.news.map((n) => `<li><time>${esc(n.date)}</time>${inline(n.text, MAIN)}</li>`).join('')}</ul></section>
@@ -262,7 +249,7 @@ const mainBody = `<div class="home" id="top">
   <section class="box"><h2 class="box-h">Contribution leaderboard <span class="muted">· example data</span></h2><table class="board sortable"><thead><tr><th data-sort="n">Rank</th><th data-sort="s">Editor</th><th data-sort="n">Pages</th></tr></thead><tbody>${leaders.map(([a, n], i) => `<tr><td>${i + 1}</td><td>${esc(a)}</td><td>${n}</td></tr>`).join('')}</tbody></table></section>
 </div>
 </div>`;
-write('index.html', shell({ title: SITE, canonical: BASE, desc: mainData.tagline, rail: siteNav, body: mainBody, bodyClass: 'is-home', effect: mainData.effect }));
+write('index.html', shell({ title: SITE, canonical: BASE, desc: mainData.tagline, rail: siteNav(), body: mainBody, bodyClass: 'is-home', effect: mainData.effect }));
 
 // ---------- maintenance reports + special pages ----------
 const words = (p) => plain(p.body).split(' ').filter(Boolean).length;
@@ -299,7 +286,7 @@ const SPECIALS = [
 write('special/special-pages/index.html', simplePage('Special:SpecialPages', SPECIALS.map(([g, list]) => `<h2>${g}</h2><ul class="cols">${list.map(([l, sl]) => `<li><a href="${BASE}special/${sl}/">${l}</a></li>`).join('')}</ul>`).join(''), 'Pages the wiki builds by itself.'));
 
 // editor: renders with the same src/wikitext.js in the browser
-write('special/edit/index.html', shell({ title: 'Editing', desc: 'Edit a Yedits Wiki page', rail: siteNav, bodyClass: 'is-editor', script: 'editor.js', body: `<div class="editor" id="editor">
+write('special/edit/index.html', shell({ title: 'Editing', desc: 'Edit a Yedits Wiki page', rail: siteNav(), bodyClass: 'is-editor', script: 'editor.js', body: `<div class="editor" id="editor">
 <header class="ed-head"><h1><span class="ns">Editing:</span><span id="ed-title">…</span></h1><p class="art-desc" id="ed-status">Loading the editor…</p>
 <label class="ed-new" hidden>Title of the new page <input id="ed-newtitle" placeholder="e.g. Yeezus comp"></label></header>
 <div class="ed-bar" role="toolbar" aria-label="Formatting">
