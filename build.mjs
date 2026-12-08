@@ -117,17 +117,17 @@ function shell({ title, body, rail, desc = '', bodyClass = '', effect = '', imag
 <meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${bodyClass === 'is-article' ? 'article' : 'website'}">${image && SITE_URL ? `<meta property="og:image" content="${esc(SITE_URL + BASE + image)}">` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('yw-settings')||'{}');var d=document.documentElement;for(var k in s)d.dataset[k]=s[k];}catch(e){}})();window.YW_BASE=${JSON.stringify(BASE)};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap">
 <link rel="stylesheet" href="${BASE}assets/style.css">
 <script defer src="${BASE}assets/app.js"></script>${script ? `<script type="module" src="${BASE}assets/${script}"></script>` : ''}
 </head>
 <body class="${bodyClass}"${effect ? ` data-effect="${esc(effect)}"` : ''}>
 <a class="skip" href="#content">Skip to content</a>
 <aside class="rail-left" id="rail-left">
-  <a class="wordmark" href="${BASE}"><span class="wm-mark">Y</span><span>Yedits <i>Wiki</i></span></a>
+  <a class="wordmark" href="${BASE}">Yedits <small>Wiki</small></a>
   ${rail}
 </aside>
-<header class="topbar"><button class="icon-btn" data-act="drawer" aria-label="Menu">${svg('menu')}</button><a class="wordmark" href="${BASE}"><span class="wm-mark">Y</span><span>Yedits <i>Wiki</i></span></a><button class="icon-btn" data-act="search" aria-label="Search">${svg('search')}</button></header>
+<header class="topbar"><button class="icon-btn" data-act="drawer" aria-label="Menu">${svg('menu')}</button><a class="wordmark" href="${BASE}">Yedits <small>Wiki</small></a><button class="icon-btn" data-act="search" aria-label="Search">${svg('search')}</button></header>
 <nav class="rail-right" aria-label="Tools">
   <button class="icon-btn" data-act="account" title="Account: sign in with Discord" aria-label="Account">${svg('user')}</button>
   <button class="icon-btn" data-act="search" title="Search  /" aria-label="Search">${svg('search')}</button>
@@ -236,20 +236,18 @@ const articles = pages.filter((p) => !/^(Template|Talk|User|Help|Yedits Wiki):/.
 const MAIN = { title: 'Main Page', categories: [] };
 const portalHref = (x) => (x.href.startsWith('http') ? x.href : find(x.href) ? wikiUrl(find(x.href).title) : editUrl(x.href));
 
-const medal = ['#c9a227', '#9aa1a8', '#b0703c'];
 const mainBody = `<div class="home" id="top">
 <section class="hero">
-  <div class="hero-mark">Y</div>
-  <h1>Yedits <i>Wiki</i></h1>
-  <p>The Yedits community encyclopedia · serving <b>${articles.length}</b> articles</p>
+  <h1>Yedits Wiki</h1>
+  <p>The Yedits community encyclopedia · <b>${articles.length}</b> ${articles.length === 1 ? 'article' : 'articles'} so far</p>
   <p class="tagline" data-taglines='${esc(JSON.stringify(mainData.taglines))}'>“${esc(mainData.taglines[0])}”</p>
   <button class="hero-search" data-act="search">${svg('search')}<span>Search the wiki…</span><kbd>/</kbd></button>
-  <p class="late">Late to the party? <a href="${wikiUrl('Yedits Wiki:About')}">Start here</a> · <a href="${BASE}special/random/">Random article</a> · <a href="${BASE}special/all-pages/">All pages</a></p>
+  <p class="late"><a href="${wikiUrl('Yedits Wiki:About')}">About the wiki</a> · <a href="${BASE}special/random/">Random article</a> · <a href="${BASE}special/all-pages/">All pages</a></p>
   <form class="createbox hero-create" action="${BASE}special/edit/"><input name="page" placeholder="Start a new page: type its title" required aria-label="New page title"><button>Create</button></form>
 </section>
 <div class="banner banner-example home-banner"><span class="banner-icon"></span><div><b>Prototype.</b> ${esc(mainData.welcome)}</div></div>
 <div class="grid">
-  <section class="box featured span2"><h2 class="box-h">Featured article</h2>${fp ? `<div class="win" style="--c:${esc(fp.color || '#333')}"><div class="win-bar"><button class="win-close" data-act="win-close" aria-label="Close window"></button><span class="win-title">${esc(fp.title)}.txt</span></div><div class="win-body"><div class="win-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><a class="more" href="${wikiUrl(fp.title)}">Open article →</a></div></div><div class="prose">${fp.html.replace(/<h2 id="[^"]*"><button[^>]*><\/button>/g, '<h2>').replace(/ id="[^"]*"/g, '')}</div></div></div><p class="win-closed" hidden>Window closed. <button data-act="win-open">Reopen</button></p>` : ''}</section>
+  <section class="box featured span2"><h2 class="box-h">Featured article</h2>${fp ? `<div class="win" style="--c:${esc(fp.color || '#333')}"><div class="win-bar"><button class="win-close" data-act="win-close" aria-label="Close window"></button><span class="win-title">${esc(fp.title)}</span></div><div class="win-body"><div class="win-head">${cover(fp, 'feat-cover')}<div><h3><a href="${wikiUrl(fp.title)}">${esc(fp.title)}</a></h3><p class="muted">${esc(fp.description || '')}</p><a class="more" href="${wikiUrl(fp.title)}">Open article →</a></div></div><div class="prose">${fp.html.replace(/<h2 id="[^"]*"><button[^>]*><\/button>/g, '<h2>').replace(/ id="[^"]*"/g, '')}</div></div></div><p class="win-closed" hidden>Window closed. <button data-act="win-open">Reopen</button></p>` : ''}</section>
   <section class="box"><h2 class="box-h">Did you know…</h2><ul class="dyk">${dyk.slice(0, 5).map(({ d }) => `<li>${inline(d, MAIN)}</li>`).join('')}</ul></section>
   <section class="box daily"><h2 class="box-h">The Daily Ye</h2><div id="daily" data-daily='${esc(JSON.stringify(mainData.daily.map((d) => ({ title: d.title, html: inline(d.text, MAIN), color: find(d.page)?.color || '#333', u: find(d.page) ? wikiUrl(find(d.page).title) : '' }))))}'></div></section>
   <section class="box"><h2 class="box-h">Yedits news</h2><ul class="news">${mainData.news.map((n) => `<li><time>${esc(n.date)}</time>${inline(n.text, MAIN)}</li>`).join('')}</ul></section>
@@ -257,7 +255,7 @@ const mainBody = `<div class="home" id="top">
   <section class="box span3"><h2 class="box-h">Portals</h2><div class="portals">${mainData.portals.map((x) => `<a class="portal${x.color ? '' : ' ghost'}" href="${portalHref(x)}"${x.color ? ` style="--c:${esc(x.color)}"` : ''}><span class="portal-y">${esc(x.kicker)}</span><b>${esc(x.label)}</b></a>`).join('')}</div></section>
   <section class="box"><h2 class="box-h">Recent changes</h2>${rcList(byUpdated.slice(0, 6))}<a class="more" href="${BASE}special/recent-changes/">All recent changes →</a></section>
   <section class="box"><h2 class="box-h">Community missions</h2>${mainData.missions.map((m, i) => `<div class="post"><div class="post-h"><b>${esc(m.by || 'Wiki staff')}</b> <span>Mission No.${String(i + 1).padStart(4, '0')}</span> <time class="countdown" data-ends="${esc(m.ends)}">ends ${esc(m.ends)}</time></div><div>${inline(m.text, MAIN)}</div></div>`).join('')}${[...wanted.keys()].slice(0, 2).map((t) => `<div class="post"><div class="post-h"><b>Wanted pages bot</b> <span>red link</span></div>Write <a class="wl new" href="${BASE}special/wanted-pages/#${anchor(t)}">${esc(t)}</a></div>`).join('')}<a class="more" href="${BASE}special/wanted-pages/">All wanted pages →</a></section>
-  <section class="box"><h2 class="box-h">Contribution leaderboard <span class="muted">· example data</span></h2><table class="board sortable"><thead><tr><th data-sort="n">Rank</th><th data-sort="s">Editor</th><th data-sort="n">Pages</th></tr></thead><tbody>${leaders.map(([a, n], i) => `<tr><td>${i + 1}</td><td><b style="color:${medal[i] || 'inherit'}">${esc(a)}</b></td><td>${n}</td></tr>`).join('')}</tbody></table></section>
+  <section class="box"><h2 class="box-h">Contribution leaderboard <span class="muted">· example data</span></h2><table class="board sortable"><thead><tr><th data-sort="n">Rank</th><th data-sort="s">Editor</th><th data-sort="n">Pages</th></tr></thead><tbody>${leaders.map(([a, n], i) => `<tr><td>${i + 1}</td><td>${esc(a)}</td><td>${n}</td></tr>`).join('')}</tbody></table></section>
 </div>
 </div>`;
 write('index.html', shell({ title: SITE, desc: mainData.tagline, rail: siteNav, body: mainBody, bodyClass: 'is-home', effect: mainData.effect }));

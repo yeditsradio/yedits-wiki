@@ -1,30 +1,77 @@
 {
   "tagline": "The Yedits community encyclopedia (placeholder tagline)",
   "welcome": "Everything on this site works; all of the text is placeholder. The one example page, Yedits, shows every feature.",
-  "effect": "snow",
   "taglines": [
     "Placeholder tagline one.",
     "Placeholder tagline two.",
     "Placeholder tagline three."
   ],
   "daily": [
-    { "page": "Yedits", "title": "Daily pick", "text": "Placeholder daily pick: today it's the [[Yedits]] page." },
-    { "page": "Yedits", "title": "Daily pick", "text": "Another placeholder daily pick, changes each day." }
+    {
+      "page": "Yedits",
+      "title": "Daily pick",
+      "text": "Placeholder daily pick: today it's the [[Yedits]] page."
+    },
+    {
+      "page": "Yedits",
+      "title": "Daily pick",
+      "text": "Another placeholder daily pick, changes each day."
+    }
   ],
   "news": [
-    { "date": "8 December 2026", "text": "Placeholder news item: the wiki is set up." },
-    { "date": "Placeholder", "text": "Placeholder news item linking to [[Yedits]]." },
-    { "date": "Placeholder", "text": "Placeholder news item with a red link: [[Placeholder article]]." }
+    {
+      "date": "8 December 2026",
+      "text": "Placeholder news item: the wiki is set up."
+    },
+    {
+      "date": "Placeholder",
+      "text": "Placeholder news item linking to [[Yedits]]."
+    },
+    {
+      "date": "Placeholder",
+      "text": "Placeholder news item with a red link: [[Placeholder article]]."
+    }
   ],
   "missions": [
-    { "by": "Wiki staff", "ends": "2026-12-31", "text": "**Placeholder mission.** Replace the text on the [[Yedits]] page with real content." },
-    { "by": "Wiki staff", "ends": "2027-01-31", "text": "**Placeholder mission two.** Write [[Placeholder article]]." }
+    {
+      "by": "Wiki staff",
+      "ends": "2026-12-31",
+      "text": "**Placeholder mission.** Replace the text on the [[Yedits]] page with real content."
+    },
+    {
+      "by": "Wiki staff",
+      "ends": "2027-01-31",
+      "text": "**Placeholder mission two.** Write [[Placeholder article]]."
+    }
   ],
   "portals": [
-    { "kicker": "EXAMPLE", "label": "Yedits", "href": "Yedits", "color": "#2a2a2a" },
-    { "kicker": "PORTAL", "label": "Placeholder portal", "href": "Placeholder portal", "color": "#a8479b" },
-    { "kicker": "PORTAL", "label": "Placeholder portal 2", "href": "Placeholder portal 2", "color": "#2f54d6" },
-    { "kicker": "HELP", "label": "How to edit", "href": "Help:Editing" },
-    { "kicker": "SITE", "label": "About the wiki", "href": "Yedits Wiki:About" }
+    {
+      "kicker": "Example",
+      "label": "Yedits",
+      "href": "Yedits",
+      "color": "#2a2a2a"
+    },
+    {
+      "kicker": "Portal",
+      "label": "Placeholder portal",
+      "href": "Placeholder portal",
+      "color": "#8c3b2a"
+    },
+    {
+      "kicker": "Portal",
+      "label": "Placeholder portal 2",
+      "href": "Placeholder portal 2",
+      "color": "#2d5a3d"
+    },
+    {
+      "kicker": "Help",
+      "label": "How to edit",
+      "href": "Help:Editing"
+    },
+    {
+      "kicker": "Site",
+      "label": "About the wiki",
+      "href": "Yedits Wiki:About"
+    }
   ]
 }

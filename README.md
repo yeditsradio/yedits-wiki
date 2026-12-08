@@ -9,6 +9,8 @@ npm run check    # build + assert nothing rendered wrong
 npm run dev      # build, then http://localhost:4173 in test mode (fake sign-in, saves commit locally)
 ```
 
+UI changes follow [DESIGN.md](DESIGN.md): the visual rules, the AI-look patterns to avoid, and a prompt to give an AI before it edits the UI.
+
 ## Content
 
 All text is placeholder. The one example article, `content/yedits.md` (the **Yedits** page), uses every widget and block so you can see and copy each one. The other files in `content/` are the wiki's own pages (About, Manual of Style, Help:Editing) and one community template. The earlier example pages are parked in `_old-examples/` (not built); delete that folder once you don't need it.
